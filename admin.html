@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <!-- common-head:start | generated from site.config.mjs -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a1224" />
+    <link rel="preload" href="fonts/estedad.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+    <link rel="stylesheet" href="assets/fontawesome-free-7.2.0-web/css/all.min.css" />
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.min.css" />
+    <link rel="stylesheet" media="screen and (max-width: 576px)" href="css/col.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="js/include.js"></script>
+    <script src="script.js" defer></script>
+    <!-- common-head:end -->
+
+    <link rel="stylesheet" href="css/account.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+    <script src="js/config.js"></script>
+    <script src="js/analytics.js" defer></script>
+    <script src="js/notifications.js" defer></script>
+    <script src="js/admin.js" defer></script>
+
+    <title>پنل مدیریت | بیمه سینا ۶۵۶۹</title>
+    <meta name="description" content="پنل مدیریت کاربران و اعتبار بیمه‌نامه‌ها" />
+    <meta name="robots" content="noindex, nofollow" />
+  </head>
+  <body class="bodyProp">
+    <a class="skipLink" href="#mainContent">رفتن به محتوای اصلی</a>
+    <div id="header"></div>
+
+    <main id="mainContent" class="container pageWrap adminPage" tabindex="-1">
+      <nav class="breadcrumbs" aria-label="مسیر صفحه">
+        <a href="index.html">خانه</a>
+        <span>›</span>
+        <a href="account.html">حساب کاربری</a>
+        <span>›</span>
+        <span aria-current="page">پنل مدیریت</span>
+      </nav>
+
+      <section class="pageHero adminHero">
+        <div>
+          <h1>پنل مدیریت کاربران</h1>
+          <p class="pageLead">
+            کاربران را جست‌وجو کنید، حساب‌ها را فعال یا غیرفعال کنید و تاریخ اعتبار
+            بیمه‌نامهٔ هر کاربر را تنظیم کنید.
+          </p>
+        </div>
+        <div class="adminHeroActions">
+          <button type="button" id="refreshButton" class="adminGhostBtn">
+            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+            🔄 تازه‌سازی
+          </button>
+          <button type="button" id="adminLogoutButton" class="adminGhostBtn danger">
+            <i class="fa-solid fa-arrow-right-from-bracket" aria-hidden="true"></i>
+            👋 خروج
+          </button>
+        </div>
+      </section>
+
+      <!-- وضعیت دسترسی -->
+      <section id="adminGate" class="accountSection" hidden>
+        <div class="formCard adminGateCard">
+          <i class="fa-solid fa-lock gateIcon" aria-hidden="true"></i>
+          <h2 id="gateTitle">دسترسی غیرمجاز</h2>
+          <p id="gateMessage">
+            برای دیدن این صفحه باید با حساب مدیر وارد شوید.
+          </p>
+          <a class="accountSubmit gateLink" href="account.html">رفتن به صفحهٔ ورود</a>
+        </div>
+      </section>
+
+      <!-- محتوای پنل -->
+      <div id="adminApp" hidden>
+        <section class="adminStats" aria-label="آمار کاربران">
+          <button type="button" class="statCard" data-filter="">
+            <span class="statIcon"><i class="fa-solid fa-users"></i></span>
+            <span class="statValue" id="statTotal">۰</span>
+            <span class="statLabel">کل کاربران</span>
+          </button>
+          <button type="button" class="statCard teal" data-filter="active">
+            <span class="statIcon"><i class="fa-solid fa-user-check"></i></span>
+            <span class="statValue" id="statActive">۰</span>
+            <span class="statLabel">کاربران فعال</span>
+          </button>
+          <button type="button" class="statCard red" data-filter="inactive">
+            <span class="statIcon"><i class="fa-solid fa-user-slash"></i></span>
+            <span class="statValue" id="statInactive">۰</span>
+            <span class="statLabel">غیرفعال</span>
+          </button>
+          <button type="button" class="statCard amber" data-filter="expiring">
+            <span class="statIcon"><i class="fa-solid fa-hourglass-half"></i></span>
+            <span class="statValue" id="statExpiring">۰</span>
+            <span class="statLabel">در آستانهٔ انقضا</span>
+          </button>
+          <button type="button" class="statCard red" data-filter="expired">
+            <span class="statIcon"><i class="fa-solid fa-calendar-xmark"></i></span>
+            <span class="statValue" id="statExpired">۰</span>
+            <span class="statLabel">منقضی شده</span>
+          </button>
+          <button type="button" class="statCard purple" data-filter="admin">
+            <span class="statIcon"><i class="fa-solid fa-user-shield"></i></span>
+            <span class="statValue" id="statAdmins">۰</span>
+            <span class="statLabel">مدیران</span>
+          </button>
+          <button type="button" class="statCard teal" data-request-filter="">
+            <span class="statIcon"><i class="fa-solid fa-cart-shopping"></i></span>
+            <span class="statValue" id="statRequests">۰</span>
+            <span class="statLabel">کل درخواست‌های خرید</span>
+          </button>
+          <button type="button" class="statCard amber" data-request-filter="new">
+            <span class="statIcon"><i class="fa-solid fa-bell"></i></span>
+            <span class="statValue" id="statNewRequests">۰</span>
+            <span class="statLabel">درخواست جدید</span>
+          </button>
+        </section>
+
+        <div class="adminTabs" role="tablist" aria-label="بخش‌های پنل مدیریت">
+          <button type="button" class="adminTab is-active" data-tab="users" role="tab" aria-selected="true">
+            <i class="fa-solid fa-users" aria-hidden="true"></i>
+            کاربران
+          </button>
+          <button type="button" class="adminTab" data-tab="requests" role="tab" aria-selected="false">
+            <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+            درخواست‌های خرید
+            <span id="requestTabBadge" class="tabBadge" hidden>۰</span>
+          </button>
+          <button type="button" class="adminTab" data-tab="tickets" role="tab" aria-selected="false">
+            <i class="fa-solid fa-ticket" aria-hidden="true"></i>
+            تیکت‌های پشتیبانی
+            <span id="ticketTabBadge" class="tabBadge" hidden>۰</span>
+          </button>
+        </div>
+
+        <div id="usersPanel" data-admin-panel="users">
+        <section class="formCard adminPanelCard">
+          <div class="adminToolbar">
+            <div class="adminSearch">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="searchInput"
+                class="form-control"
+                placeholder="جست‌وجو با نام، موبایل، ایمیل یا کد ملی"
+                autocomplete="off"
+              />
+            </div>
+            <div class="adminFilters">
+              <label for="statusFilter" class="srOnly">فیلتر وضعیت</label>
+              <select id="statusFilter" class="form-control">
+                <option value="">همهٔ کاربران</option>
+                <option value="active">فعال</option>
+                <option value="inactive">غیرفعال</option>
+                <option value="expiring">در آستانهٔ انقضا (۷ روز)</option>
+                <option value="expired">بیمه‌نامهٔ منقضی</option>
+                <option value="no-policy">بدون تاریخ اعتبار</option>
+                <option value="admin">فقط مدیران</option>
+              </select>
+              <label for="pageSizeSelect" class="srOnly">تعداد در صفحه</label>
+              <select id="pageSizeSelect" class="form-control">
+                <option value="10">۱۰ نفر</option>
+                <option value="20" selected>۲۰ نفر</option>
+                <option value="50">۵۰ نفر</option>
+                <option value="100">۱۰۰ نفر</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="adminAlert" class="formAlert" role="alert" hidden></div>
+
+          <div class="adminTableWrap">
+            <table class="adminTable">
+              <thead>
+                <tr>
+                  <th scope="col">کاربر</th>
+                  <th scope="col">ایمیل / کد ملی</th>
+                  <th scope="col">وضعیت</th>
+                  <th scope="col">اعتبار بیمه‌نامه</th>
+                  <th scope="col">نقش</th>
+                  <th scope="col">عضویت</th>
+                  <th scope="col" class="actionsCol">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+            <div id="tableEmpty" class="adminEmpty" hidden>
+              <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+              <p>کاربری با این مشخصات پیدا نشد.</p>
+            </div>
+            <div id="tableLoading" class="adminLoading">
+              <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+              در حال دریافت اطلاعات…
+            </div>
+          </div>
+
+          <div class="adminPagination">
+            <button type="button" id="prevPage" class="adminGhostBtn">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              قبلی
+            </button>
+            <span id="pageInfo">صفحهٔ ۱ از ۱</span>
+            <button type="button" id="nextPage" class="adminGhostBtn">
+              بعدی
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+          </div>
+        </section>
+        </div>
+
+        <!-- درخواست‌های خرید -->
+        <section id="requestsPanel" class="formCard adminPanelCard" data-admin-panel="requests" hidden>
+          <div class="adminToolbar">
+            <div class="adminSearch">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="requestSearchInput"
+                class="form-control"
+                placeholder="جست‌وجو با نام، موبایل، نوع بیمه یا توضیحات"
+                autocomplete="off"
+              />
+            </div>
+            <div class="adminFilters">
+              <label for="requestStatusFilter" class="srOnly">فیلتر وضعیت درخواست</label>
+              <select id="requestStatusFilter" class="form-control">
+                <option value="">همهٔ درخواست‌ها</option>
+                <option value="new">درخواست جدید</option>
+                <option value="contacted">در حال پیگیری</option>
+                <option value="done">انجام شده</option>
+              </select>
+              <label for="requestPageSizeSelect" class="srOnly">تعداد در صفحه</label>
+              <select id="requestPageSizeSelect" class="form-control">
+                <option value="10">۱۰ مورد</option>
+                <option value="20" selected>۲۰ مورد</option>
+                <option value="50">۵۰ مورد</option>
+                <option value="100">۱۰۰ مورد</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="requestAlert" class="formAlert" role="alert" hidden></div>
+
+          <div class="adminTableWrap">
+            <table class="adminTable requestTable">
+              <thead>
+                <tr>
+                  <th scope="col">متقاضی</th>
+                  <th scope="col">بیمه</th>
+                  <th scope="col">توضیحات</th>
+                  <th scope="col">وضعیت</th>
+                  <th scope="col">تاریخ ثبت</th>
+                  <th scope="col" class="actionsCol">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="requestsTableBody"></tbody>
+            </table>
+            <div id="requestsEmpty" class="adminEmpty" hidden>
+              <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+              <p>درخواستی با این مشخصات پیدا نشد.</p>
+            </div>
+            <div id="requestsLoading" class="adminLoading" hidden>
+              <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+              در حال دریافت درخواست‌ها…
+            </div>
+          </div>
+
+          <div class="adminPagination">
+            <button type="button" id="requestPrevPage" class="adminGhostBtn">
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+              قبلی
+            </button>
+            <span id="requestPageInfo">صفحهٔ ۱ از ۱</span>
+            <button type="button" id="requestNextPage" class="adminGhostBtn">
+              بعدی
+              <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- تیکت‌های پشتیبانی -->
+        <section id="ticketsPanel" class="formCard adminPanelCard" data-admin-panel="tickets" hidden>
+          <div class="adminToolbar">
+            <div class="adminSearch">
+              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+              <input
+                type="search"
+                id="ticketSearchInput"
+                class="form-control"
+                placeholder="جست‌وجو با نام، موبایل، موضوع یا متن پیام"
+                autocomplete="off"
+              />
+            </div>
+            <div class="adminFilters">
+              <label for="ticketStatusFilter" class="srOnly">فیلتر وضعیت تیکت</label>
+              <select id="ticketStatusFilter" class="form-control">
+                <option value="">همهٔ تیکت‌ها</option>
+                <option value="open">باز</option>
+                <option value="answered">پاسخ داده شده</option>
+                <option value="closed">بسته شده</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="ticketAlert" class="formAlert" role="alert" hidden></div>
+
+          <div class="adminTableWrap">
+            <table class="adminTable requestTable">
+              <thead>
+                <tr>
+                  <th scope="col">فرستنده</th>
+                  <th scope="col">موضوع</th>
+                  <th scope="col">متن پیام</th>
+                  <th scope="col">وضعیت</th>
+                  <th scope="col">تاریخ ثبت</th>
+                  <th scope="col" class="actionsCol">عملیات</th>
+                </tr>
+              </thead>
+              <tbody id="ticketsTableBody"></tbody>
+            </table>
+            <div id="ticketsEmpty" class="adminEmpty" hidden>
+              <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+              <p>تیکتی با این مشخصات پیدا نشد.</p>
+            </div>
+            <div id="ticketsLoading" class="adminLoading" hidden>
+              <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+              در حال دریافت تیکت‌ها…
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- مودال ویرایش کاربر -->
+    <div id="editModal" class="adminModal" role="dialog" aria-modal="true" aria-labelledby="editModalTitle" hidden>
+      <div class="adminModalBackdrop" data-close-modal="editModal"></div>
+      <div class="adminModalCard">
+        <div class="adminModalHead">
+          <h2 id="editModalTitle">ویرایش کاربر</h2>
+          <button type="button" class="modalClose" data-close-modal="editModal" aria-label="بستن">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p id="editModalSubtitle" class="adminModalSubtitle"></p>
+        <div id="editAlert" class="formAlert" role="alert" hidden></div>
+        <form id="editForm" class="accountForm">
+          <input type="hidden" id="editUserId" name="id" />
+          <div class="row g-3">
+            <div class="col-md-6 col-12">
+              <label for="editFullName" class="form-label">نام و نام خانوادگی</label>
+              <input type="text" class="form-control" id="editFullName" name="fullName" maxlength="100" required />
+            </div>
+            <div class="col-md-6 col-12">
+              <label for="editPhone" class="form-label">شماره موبایل</label>
+              <input type="tel" class="form-control" id="editPhone" name="phoneNumber" dir="ltr" inputmode="numeric" maxlength="11" pattern="09[0-9]{9}" required />
+            </div>
+            <div class="col-md-6 col-12">
+              <label for="editEmail" class="form-label">ایمیل</label>
+              <input type="email" class="form-control" id="editEmail" name="email" dir="ltr" maxlength="256" />
+            </div>
+            <div class="col-md-6 col-12">
+              <label for="editNationalCode" class="form-label">کد ملی</label>
+              <input type="text" class="form-control" id="editNationalCode" name="nationalCode" dir="ltr" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" />
+            </div>
+            <div class="col-12">
+              <label for="editAddress" class="form-label">آدرس</label>
+              <textarea class="form-control" id="editAddress" name="address" rows="2" maxlength="500"></textarea>
+            </div>
+            <div class="col-12">
+              <label for="editPassword" class="form-label">رمز عبور جدید (اختیاری)</label>
+              <input type="password" class="form-control" id="editPassword" name="newPassword" minlength="6" autocomplete="new-password" placeholder="اگر خالی بماند رمز فعلی حفظ می‌شود" />
+            </div>
+            <div class="col-12 adminModalActions">
+              <button type="button" class="adminGhostBtn" data-close-modal="editModal">انصراف</button>
+              <button type="submit" class="accountSubmit modalSubmit">
+                <span class="submitLabel">ذخیرهٔ تغییرات</span>
+                <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- مودال اعتبار بیمه‌نامه -->
+    <div id="policyModal" class="adminModal" role="dialog" aria-modal="true" aria-labelledby="policyModalTitle" hidden>
+      <div class="adminModalBackdrop" data-close-modal="policyModal"></div>
+      <div class="adminModalCard">
+        <div class="adminModalHead">
+          <h2 id="policyModalTitle">تنظیم اعتبار بیمه‌نامه</h2>
+          <button type="button" class="modalClose" data-close-modal="policyModal" aria-label="بستن">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+        <p id="policyModalSubtitle" class="adminModalSubtitle"></p>
+        <div id="policyAlert" class="formAlert" role="alert" hidden></div>
+
+        <div class="policyQuickActions">
+          <button type="button" class="quickChip" data-days="30">۳۰ روز</button>
+          <button type="button" class="quickChip" data-days="90">۹۰ روز</button>
+          <button type="button" class="quickChip" data-days="180">۶ ماه</button>
+          <button type="button" class="quickChip" data-days="365">۱ سال</button>
+          <button type="button" class="quickChip danger" data-clear-policy>حذف تاریخ</button>
+        </div>
+
+        <form id="policyForm" class="accountForm">
+          <input type="hidden" id="policyUserId" name="id" />
+          <label for="policyDate" class="form-label">تاریخ و ساعت انقضا</label>
+          <input type="datetime-local" class="form-control" id="policyDate" name="policyExpiresAt" required />
+          <p class="fieldHint">
+            پس از این زمان، شمارش معکوس کاربر به «منقضی شده» تغییر می‌کند.
+            تاریخ بر اساس وقت محلی همین دستگاه ذخیره می‌شود.
+          </p>
+          <div class="adminModalActions">
+            <button type="button" class="adminGhostBtn" data-close-modal="policyModal">انصراف</button>
+            <button type="submit" class="accountSubmit modalSubmit">
+              <span class="submitLabel">ذخیرهٔ اعتبار</span>
+              <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="footer"></div>
+  </body>
+</html>

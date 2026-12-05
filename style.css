@@ -324,6 +324,43 @@ div#header {
     font-size: 15px;
 }
 
+/* نام و آواتار کاربر بعد از ورود، به‌جای آیکون حساب کاربری */
+.accountNavLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.accountNavAvatar {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background-color: rgba(41, 188, 189, 0.9);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #04202a;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.accountNavAvatar.has-image {
+    color: transparent;
+}
+
+.accountNavText {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* ============================================================
    زیرمنو
    ============================================================ */
@@ -1216,8 +1253,9 @@ textarea:focus-visible {
         align-items: center;
         justify-content: center;
         gap: 8px;
-        width: 100%;
-        padding: 10px 14px;
+        width: auto;
+        margin: 0 auto;
+        padding: 9px 20px;
         border: 0;
         border-radius: var(--radius);
         background: transparent;
@@ -1234,7 +1272,13 @@ textarea:focus-visible {
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        padding: 4px 0 10px;
+        max-width: 340px;
+        margin: 8px auto;
+        padding: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     #mainNav > .navItems > .navItem {

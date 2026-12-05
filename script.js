@@ -590,6 +590,72 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             });
         }
+
+        // ارسال تیکت پشتیبانی
+        const ticketBtn = document.getElementById("contactTicket");
+        const ticketStatus = document.getElementById("contactTicketStatus");
+        if (ticketBtn) {
+            ticketBtn.addEventListener("click", async () => {
+                if (!form.checkValidity()) {
+                    form.reportValidity();
+                    return;
+                }
+
+                const data = new FormData(form);
+                const value = (name) => (data.get(name) || "").toString().trim();
+                const config = window.SINA_CONFIG || {};
+                const apiBase = String(config.apiBaseUrl || "http://localhost:5153").replace(/\/+$/, "");
+
+                const original = ticketBtn.innerHTML;
+                ticketBtn.disabled = true;
+                ticketBtn.textContent = "در حال ارسال…";
+                if (ticketStatus) {
+                    ticketStatus.hidden = true;
+                    ticketStatus.textContent = "";
+                }
+
+                try {
+                    const response = await fetch(apiBase + "/api/support/tickets", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json", Accept: "application/json" },
+                        body: JSON.stringify({
+                            name: value("name"),
+                            phone: value("phone"),
+                            subject: value("subject"),
+                            message: value("message"),
+                        }),
+                    });
+                    let payload = null;
+                    try {
+                        payload = await response.json();
+                    } catch {
+                        payload = null;
+                    }
+                    if (!response.ok) {
+                        throw new Error(
+                            (payload && (payload.message || payload.title)) ||
+                                "ارسال تیکت انجام نشد. لطفاً دوباره تلاش کنید."
+                        );
+                    }
+                    if (ticketStatus) {
+                        ticketStatus.hidden = false;
+                        ticketStatus.textContent =
+                            "✅ تیکت شما ثبت شد. به سرعت به تیکت شما پاسخ می‌دهیم.";
+                    }
+                    form.reset();
+                    lastMessage = "";
+                } catch (error) {
+                    if (ticketStatus) {
+                        ticketStatus.hidden = false;
+                        ticketStatus.textContent =
+                            "⚠️ " + (error.message || "ارسال تیکت انجام نشد.");
+                    }
+                } finally {
+                    ticketBtn.disabled = false;
+                    ticketBtn.innerHTML = original;
+                }
+            });
+        }
     }
 
     // صفحه ممکنه هنوز لود نشده باشه؛ هر جا آماده بود فرم رو وصل می‌کنیم

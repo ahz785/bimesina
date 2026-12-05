@@ -1,0 +1,607 @@
+/* ============================================================
+   صفحهٔ حساب کاربری و پروفایل شخصی
+   ظاهر شیشه‌ای، هماهنگ با بقیهٔ صفحات سایت
+   ============================================================ */
+
+/* دسترس‌پذیری: متنی که فقط برای صفحه‌خوان‌ها دیده می‌شود */
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* هر جا hidden هست، قطعاً مخفی بماند (حتی اگر کلاس دیگری display داشته باشد) */
+[hidden] {
+    display: none !important;
+}
+
+/* قاب اصلی صفحه */
+.accountPage {
+    max-width: 1120px;
+}
+
+.accountHero {
+    margin-bottom: 8px;
+}
+
+.accountSection {
+    margin-top: 26px;
+    color: #fff;
+}
+
+/* ------------------------------------------------------------
+   کارت ورود / ثبت‌نام
+   ------------------------------------------------------------ */
+
+.authCard {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px;
+}
+
+/* تب‌های ورود و ثبت‌نام */
+.authTabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 22px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--radius-pill);
+    background: rgba(0, 0, 0, 0.18);
+}
+
+.authTab {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.authTab:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.authTab.is-active {
+    color: #fff;
+    background: linear-gradient(135deg, rgba(41, 188, 189, 0.95), rgba(31, 143, 158, 0.95));
+    box-shadow: 0 8px 22px rgba(41, 188, 189, 0.28);
+}
+
+/* ------------------------------------------------------------
+   فرم‌ها
+   ------------------------------------------------------------ */
+
+.accountForm .form-label {
+    margin-bottom: 7px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.accountForm .form-control {
+    padding: 11px 14px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: var(--glass-border);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    box-shadow: none;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.accountForm .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.38);
+}
+
+.accountForm .form-control:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--light-blue);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(41, 188, 189, 0.2);
+}
+
+.accountForm .form-control[readonly] {
+    background-color: rgba(255, 255, 255, 0.035);
+    color: rgba(255, 255, 255, 0.65);
+    cursor: not-allowed;
+}
+
+.accountForm textarea.form-control {
+    min-height: 86px;
+    resize: vertical;
+}
+
+/* راهنمای زیر فیلد */
+.fieldHint {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.optionalLabel {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* دکمه‌های فرم */
+.accountSubmit {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 13px 22px;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #29bcbd, #1f8f9e);
+    color: #04222a;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.accountSubmit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(41, 188, 189, 0.32);
+}
+
+.accountSubmit:disabled {
+    cursor: wait;
+    filter: grayscale(20%);
+    opacity: 0.8;
+}
+
+/* آیکون چرخنده فقط هنگام ارسال دیده می‌شود */
+.accountSubmit .fa-spinner {
+    display: none;
+}
+
+.accountSubmit.is-loading .fa-spinner {
+    display: inline-block;
+}
+
+.accountSubmit.is-loading .submitLabel {
+    opacity: 0.75;
+}
+
+/* دکمهٔ چشم برای نمایش/مخفی کردن رمز */
+.passwordField {
+    position: relative;
+}
+
+.passwordField .form-control {
+    padding-left: 48px;
+}
+
+.passwordToggle {
+    position: absolute;
+    top: 50%;
+    left: 7px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.passwordToggle:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+/* پیام‌های فرم */
+.formAlert {
+    margin-bottom: 18px;
+    padding: 13px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.formAlert p {
+    margin: 0;
+}
+
+.formAlert ul {
+    margin: 7px 0 0;
+    padding-right: 18px;
+}
+
+.formAlert li + li {
+    margin-top: 3px;
+}
+
+.formAlert.error {
+    border-color: rgba(255, 99, 132, 0.45);
+    background: rgba(255, 99, 132, 0.12);
+    color: #ffd7df;
+}
+
+.formAlert.success {
+    border-color: rgba(64, 214, 151, 0.45);
+    background: rgba(64, 214, 151, 0.12);
+    color: #c9ffe8;
+}
+
+.formAlert.info {
+    border-color: rgba(41, 188, 189, 0.45);
+    background: rgba(41, 188, 189, 0.12);
+    color: #d8ffff;
+}
+
+/* لینک جابه‌جایی بین ورود و ثبت‌نام */
+.formSwitch {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.linkButton {
+    padding: 0 2px;
+    border: 0;
+    background: transparent;
+    color: var(--light-blue);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.linkButton:hover {
+    color: #fff;
+}
+
+/* ------------------------------------------------------------
+   پروفایل شخصی
+   ------------------------------------------------------------ */
+
+.profileLayout {
+    display: grid;
+    grid-template-columns: minmax(260px, 320px) minmax(0, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.profileSummary {
+    position: sticky;
+    top: 90px;
+    padding: 26px 22px;
+    text-align: center;
+}
+
+.profileAvatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #29bcbd, #7ae4e5);
+    color: #04222a;
+    font-size: 32px;
+    font-weight: 700;
+    box-shadow: 0 10px 28px rgba(41, 188, 189, 0.32);
+}
+
+.profileName {
+    margin: 0 0 4px;
+    font-size: 21px;
+    line-height: 1.5;
+}
+
+.profileRole {
+    margin: 0;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.profileFacts {
+    margin: 22px 0;
+    padding: 0;
+    text-align: right;
+}
+
+.profileFacts > div {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.profileFacts > div:last-child {
+    border-bottom: 0;
+}
+
+.profileFacts dt {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.profileFacts dt i {
+    color: var(--light-blue);
+}
+
+.profileFacts dd {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.accountSecondaryBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.accountSecondaryBtn:hover {
+    border-color: rgba(255, 99, 132, 0.55);
+    background: rgba(255, 99, 132, 0.12);
+    color: #fff;
+}
+
+/* عکس پروفایل */
+.avatarWrap {
+    position: relative;
+    width: 92px;
+    margin: 0 auto 10px;
+}
+
+.avatarEditBtn {
+    position: absolute;
+    left: -2px;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #0a1224;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #29bcbd, #1f8f9e);
+    color: #04222a;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.avatarEditBtn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 6px 18px rgba(41, 188, 189, 0.4);
+}
+
+.profileAvatar.hasImage {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.avatarRemoveBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 auto 12px;
+    padding: 5px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 12px;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.avatarRemoveBtn:hover {
+    border-color: rgba(255, 99, 132, 0.5);
+    background: rgba(255, 99, 132, 0.1);
+    color: #ffd7df;
+}
+
+/* کارت اعتبار بیمه‌نامه */
+.policyCard {
+    margin: 6px 0 18px;
+    padding: 15px 14px;
+    border: 1px solid rgba(41, 188, 189, 0.28);
+    border-radius: 14px;
+    background: rgba(41, 188, 189, 0.08);
+    text-align: center;
+}
+
+.policyCardHead {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.policyCardHead i {
+    color: var(--light-blue);
+}
+
+.policyCardHead h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.policyExpiryDate {
+    margin: 0 0 8px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.policyCountdown {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-bottom: 10px;
+}
+
+.countdownValue {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #7ae4e5;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdownState {
+    font-size: 18px;
+    font-weight: 700;
+    color: #ff8ba3;
+}
+
+.countdownSub {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.policyMeter {
+    height: 5px;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.policyMeter span {
+    display: block;
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #29bcbd, #7ae4e5);
+    transition: width 0.6s ease;
+}
+
+.policyCard.is-warning {
+    border-color: rgba(255, 193, 7, 0.4);
+    background: rgba(255, 193, 7, 0.08);
+}
+
+.policyCard.is-warning .countdownValue {
+    color: #ffd45e;
+}
+
+.policyCard.is-warning .policyMeter span {
+    background: linear-gradient(90deg, #ffb300, #ffd45e);
+}
+
+.policyCard.is-expired {
+    border-color: rgba(255, 99, 132, 0.4);
+    background: rgba(255, 99, 132, 0.08);
+}
+
+.policyCard.is-expired .policyMeter span {
+    background: #ff6384;
+}
+
+/* دکمهٔ ورود به پنل مدیریت */
+.adminPanelLink {
+    margin-bottom: 10px;
+    border-color: rgba(41, 188, 189, 0.45);
+    background: rgba(41, 188, 189, 0.1);
+    color: #d8ffff;
+}
+
+.adminPanelLink:hover {
+    border-color: rgba(41, 188, 189, 0.75);
+    background: rgba(41, 188, 189, 0.2);
+    color: #fff;
+}
+
+.profileForms {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.accountFormTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    padding-right: 12px;
+    border-right: 4px solid var(--light-blue);
+    font-size: 19px;
+    line-height: 1.6;
+}
+
+.accountFormTitle i {
+    color: var(--light-blue);
+}
+
+/* ------------------------------------------------------------
+   موبایل و تبلت
+   ------------------------------------------------------------ */
+
+@media (max-width: 900px) {
+    .profileLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .profileSummary {
+        position: static;
+    }
+}
+
+@media (max-width: 576px) {
+    .authCard {
+        padding: 20px 16px;
+    }
+
+    .authTab {
+        padding: 10px 10px;
+        font-size: 14px;
+    }
+
+    .profileFacts {
+        text-align: center;
+    }
+
+    .profileFacts dt {
+        justify-content: center;
+    }
+}

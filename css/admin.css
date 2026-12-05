@@ -1,0 +1,784 @@
+/* ============================================================
+   پنل مدیریت کاربران
+   هماهنگ با تم شیشه‌ای صفحهٔ حساب کاربری
+   ============================================================ */
+
+.adminPage {
+    max-width: 1320px;
+}
+
+.adminHero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.adminHeroActions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.adminGhostBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.05);
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.adminGhostBtn:hover:not(:disabled) {
+    border-color: rgba(41, 188, 189, 0.55);
+    background: rgba(41, 188, 189, 0.12);
+    color: #fff;
+}
+
+.adminGhostBtn:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.adminGhostBtn.danger:hover:not(:disabled) {
+    border-color: rgba(255, 99, 132, 0.55);
+    background: rgba(255, 99, 132, 0.14);
+}
+
+/* کارت دسترسی غیرمجاز */
+.adminGateCard {
+    max-width: 520px;
+    margin: 28px auto;
+    padding: 36px 26px;
+    text-align: center;
+}
+
+.gateIcon {
+    margin-bottom: 14px;
+    font-size: 42px;
+    color: var(--light-blue);
+}
+
+.adminGateCard h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.adminGateCard p {
+    margin: 0 0 22px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.gateLink {
+    max-width: 260px;
+    margin: 0 auto;
+    text-decoration: none;
+}
+
+/* ------------------------------------------------------------
+   کارت‌های آمار
+   ------------------------------------------------------------ */
+.adminStats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.statCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 15px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.045);
+    color: #fff;
+    text-align: right;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.statCard:hover {
+    transform: translateY(-3px);
+    border-color: rgba(41, 188, 189, 0.5);
+    background: rgba(41, 188, 189, 0.08);
+}
+
+.statIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: rgba(41, 188, 189, 0.16);
+    color: #7ae4e5;
+    font-size: 14px;
+}
+
+.statValue {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.statCard.teal .statIcon {
+    background: rgba(41, 188, 189, 0.18);
+    color: #7ae4e5;
+}
+
+.statCard.red .statIcon {
+    background: rgba(255, 99, 132, 0.16);
+    color: #ff9fb2;
+}
+
+.statCard.amber .statIcon {
+    background: rgba(255, 193, 7, 0.16);
+    color: #ffd45e;
+}
+
+.statCard.purple .statIcon {
+    background: rgba(155, 129, 255, 0.18);
+    color: #c3b4ff;
+}
+
+/* ------------------------------------------------------------
+   تب‌های کاربران / درخواست‌های خرید
+   ------------------------------------------------------------ */
+.adminTabs {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.035);
+    overflow-x: auto;
+}
+
+.adminTab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.65);
+    font-family: inherit;
+    font-size: 13.5px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.adminTab:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.adminTab.is-active {
+    border-color: rgba(41, 188, 189, 0.4);
+    background: rgba(41, 188, 189, 0.14);
+    color: #d8ffff;
+}
+
+.tabBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--radius-pill);
+    background: rgba(255, 99, 132, 0.9);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tabBadge[hidden] {
+    display: none;
+}
+
+/* ------------------------------------------------------------
+   پنل جدول
+   ------------------------------------------------------------ */
+.adminPanelCard {
+    margin-top: 18px;
+    padding: 22px;
+}
+
+.adminToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.adminSearch {
+    position: relative;
+    flex: 1 1 300px;
+}
+
+.adminSearch i {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.adminSearch .form-control {
+    padding-right: 38px;
+}
+
+.adminFilters {
+    display: flex;
+    gap: 10px;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+}
+
+.adminToolbar .form-control {
+    padding: 9px 13px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: var(--glass-border);
+    border-radius: 11px;
+    color: #fff;
+    font-size: 13px;
+}
+
+.adminToolbar .form-control:focus {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-color: var(--light-blue);
+    color: #fff;
+    box-shadow: 0 0 0 3px rgba(41, 188, 189, 0.18);
+}
+
+.adminToolbar select.form-control option {
+    background: #0d1830;
+    color: #fff;
+}
+
+.adminTableWrap {
+    position: relative;
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
+}
+
+.adminTable {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.adminTable thead th {
+    padding: 12px 10px;
+    background: rgba(255, 255, 255, 0.045);
+    color: rgba(255, 255, 255, 0.62);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.adminTable tbody td {
+    padding: 11px 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.075);
+    vertical-align: middle;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.adminTable tbody tr {
+    transition: background 0.18s ease;
+}
+
+.adminTable tbody tr:hover {
+    background: rgba(41, 188, 189, 0.06);
+}
+
+.adminTable tbody tr.is-inactive {
+    opacity: 0.62;
+}
+
+.userCell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 145px;
+}
+
+.tableAvatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #29bcbd, #7ae4e5);
+    background-size: cover;
+    background-position: center;
+    color: #04222a;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.userCellText {
+    min-width: 0;
+}
+
+.userCellName {
+    display: block;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 135px;
+}
+
+.userCellPhone {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: rgba(255, 255, 255, 0.5);
+    direction: ltr;
+    text-align: right;
+}
+
+.cellMuted {
+    color: rgba(255, 255, 255, 0.55);
+    direction: ltr;
+    text-align: right;
+    font-size: 12px;
+}
+
+.cellStack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 150px;
+}
+
+.cellStack .cellMuted {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.statusBadge,
+.roleBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.statusBadge.active {
+    background: rgba(64, 214, 151, 0.14);
+    color: #9dffd0;
+    border: 1px solid rgba(64, 214, 151, 0.3);
+}
+
+.statusBadge.inactive {
+    background: rgba(255, 99, 132, 0.13);
+    color: #ffb3c2;
+    border: 1px solid rgba(255, 99, 132, 0.3);
+}
+
+.roleBadge {
+    background: rgba(255, 255, 255, 0.07);
+    color: rgba(255, 255, 255, 0.68);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.roleBadge.admin {
+    background: rgba(155, 129, 255, 0.15);
+    color: #cfc2ff;
+    border-color: rgba(155, 129, 255, 0.35);
+}
+
+/* وضعیت درخواست‌های خرید */
+.reqStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.reqStatus.new {
+    border: 1px solid rgba(255, 193, 7, 0.35);
+    background: rgba(255, 193, 7, 0.14);
+    color: #ffd45e;
+}
+
+.reqStatus.contacted {
+    border: 1px solid rgba(41, 188, 189, 0.35);
+    background: rgba(41, 188, 189, 0.14);
+    color: #a5f4f5;
+}
+
+.reqStatus.done {
+    border: 1px solid rgba(64, 214, 151, 0.35);
+    background: rgba(64, 214, 151, 0.14);
+    color: #9dffd0;
+}
+
+.requestTable {
+    min-width: 900px;
+}
+
+.requestInsurance {
+    display: block;
+    min-width: 120px;
+    max-width: 170px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.requestType {
+    display: block;
+    margin-top: 2px;
+    font-size: 10.5px;
+    color: rgba(255, 255, 255, 0.42);
+    direction: ltr;
+    text-align: right;
+}
+
+.requestNote {
+    display: block;
+    max-width: 190px;
+    overflow: hidden;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.requestNote.empty {
+    color: rgba(255, 255, 255, 0.32);
+}
+
+.requestDate {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+    white-space: nowrap;
+}
+
+.policyCell {
+    min-width: 135px;
+}
+
+.policyCellDate {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.policyCellCountdown {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: #7ae4e5;
+    font-variant-numeric: tabular-nums;
+}
+
+.policyCellCountdown.warning {
+    color: #ffd45e;
+}
+
+.policyCellCountdown.expired {
+    color: #ff8ba3;
+}
+
+.policyCellCountdown.none {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.actionsCol {
+    width: 140px;
+}
+
+.rowActions {
+    display: flex;
+    gap: 6px;
+}
+
+.rowAction {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.rowAction:hover {
+    border-color: rgba(41, 188, 189, 0.55);
+    background: rgba(41, 188, 189, 0.14);
+    color: #fff;
+}
+
+.rowAction.warn:hover {
+    border-color: rgba(255, 193, 7, 0.55);
+    background: rgba(255, 193, 7, 0.14);
+}
+
+.rowAction.danger:hover {
+    border-color: rgba(255, 99, 132, 0.55);
+    background: rgba(255, 99, 132, 0.14);
+}
+
+.adminEmpty,
+.adminLoading {
+    padding: 46px 20px;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 14px;
+}
+
+.adminEmpty i {
+    margin-bottom: 10px;
+    font-size: 34px;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.adminEmpty p {
+    margin: 0;
+}
+
+.adminLoading i {
+    margin-left: 8px;
+    color: var(--light-blue);
+}
+
+/* صفحه‌بندی */
+.adminPagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.adminPagination span {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* ------------------------------------------------------------
+   مودال‌ها
+   ------------------------------------------------------------ */
+body.modalOpen {
+    overflow: hidden;
+}
+
+.adminModal {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.adminModalBackdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 8, 20, 0.72);
+    backdrop-filter: blur(5px);
+}
+
+.adminModalCard {
+    position: relative;
+    width: min(680px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    background: linear-gradient(160deg, rgba(18, 32, 58, 0.98), rgba(9, 17, 34, 0.98));
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    color: #fff;
+}
+
+.adminModalHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.adminModalHead h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.modalClose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.modalClose:hover {
+    background: rgba(255, 99, 132, 0.15);
+    color: #fff;
+}
+
+.adminModalSubtitle {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.adminModalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.modalSubmit {
+    width: auto;
+    min-width: 150px;
+    padding: 11px 22px;
+    font-size: 14px;
+}
+
+/* دکمه‌های سریع اعتبار */
+.policyQuickActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.quickChip {
+    padding: 7px 14px;
+    border: 1px solid rgba(41, 188, 189, 0.4);
+    border-radius: var(--radius-pill);
+    background: rgba(41, 188, 189, 0.1);
+    color: #d8ffff;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.quickChip:hover {
+    background: rgba(41, 188, 189, 0.22);
+    border-color: rgba(41, 188, 189, 0.7);
+}
+
+.quickChip.danger {
+    border-color: rgba(255, 99, 132, 0.4);
+    background: rgba(255, 99, 132, 0.1);
+    color: #ffd7df;
+}
+
+.quickChip.danger:hover {
+    background: rgba(255, 99, 132, 0.2);
+    border-color: rgba(255, 99, 132, 0.7);
+}
+
+#policyForm .form-control {
+    color-scheme: dark;
+}
+
+/* ------------------------------------------------------------
+   واکنش‌گرا
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+    .adminStats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .adminStats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .adminHero {
+        align-items: flex-start;
+    }
+
+    .adminHeroActions {
+        width: 100%;
+    }
+
+    .adminHeroActions .adminGhostBtn {
+        flex: 1;
+    }
+
+    .adminPanelCard {
+        padding: 16px 12px;
+    }
+
+    .adminFilters {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .adminFilters .form-control {
+        width: 100%;
+    }
+
+    .adminModalCard {
+        padding: 18px 15px;
+    }
+
+    .adminPagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

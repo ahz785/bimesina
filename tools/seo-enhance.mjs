@@ -41,7 +41,8 @@ const ARTICLES = {
   "pages/magazine/carpet-weavers-social-insurance.html": { type: "خبر", fa: "۲۱ شهریور ۱۴۰۵", iso: "2026-09-12", source: "خبرگزاری مهر" },
 };
 
-const skip = new Set(["header.html", "footer.html", "404.html"]);
+/* account.html و admin.html صفحه‌های خصوصی هستند؛ نه در sitemap می‌آیند و نه متاتگ‌های SEO می‌گیرند. */
+const skip = new Set(["header.html", "footer.html", "404.html", "account.html", "admin.html"]);
 const skipDirs = new Set([".git", ".vs", ".idea", ".stfolder", "assets", "css", "fonts", "images", "js", "tools"]);
 
 /* همهٔ صفحات HTML سایت را بازگشتی پیدا می‌کند (ریشه + پوشهٔ pages) */
