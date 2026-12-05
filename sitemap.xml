@@ -1,184 +1,238 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- آدرس پایه: https://bimetorabi.ir/ -->
+<!-- آدرس پایه: https://ahz785.github.io/bimesina/ -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://bimetorabi.ir/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/accident.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/body.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/cargo.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/contractual-liability.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/employer-liability.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/engineering-building-quality.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/engineering-contractors-risk.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/engineering-electronic.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/engineering-installation-risk.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/fire-industrial.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/fire-nonindustrial.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/fire-residential.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/fire-warehouse.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/auto.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/liability.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/engineering.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/life.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/fire.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/general-liability.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/ourinfo.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/life-housewives.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/accident.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/life-pension.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/cargo.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/life-savings.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/engineering/engineering-building-quality.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/managers-liability.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/engineering/engineering-contractors-risk.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/ourinfo.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/engineering/engineering-electronic.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/professional-liability.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/engineering/engineering-installation-risk.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/third-party.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/fire/fire-industrial.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/fire/fire-nonindustrial.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/fire/fire-residential.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/fire/fire-warehouse.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/liability/contractual-liability.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/liability/employer-liability.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/liability/general-liability.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/liability/managers-liability.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/liability/professional-liability.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/life/life-housewives.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/life/life-pension.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/life/life-savings.html</loc>
-    <lastmod>2026-10-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://bimetorabi.ir/pages/magazine/artists-supplementary-insurance.html</loc>
-    <lastmod>2026-09-07</lastmod>
+    <loc>https://ahz785.github.io/bimesina/magazine/artists-supplementary-insurance.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/magazine/carpet-weavers-social-insurance.html</loc>
-    <lastmod>2026-09-12</lastmod>
+    <loc>https://ahz785.github.io/bimesina/magazine/carpet-weavers-social-insurance.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/magazine/claim-documents.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/magazine/claim-documents.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/magazine/fire-insurance-checklist.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/magazine/fire-insurance-checklist.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/magazine/</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/magazine/</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/magazine/student-accident-insurance.html</loc>
-    <lastmod>2026-08-23</lastmod>
+    <loc>https://ahz785.github.io/bimesina/magazine/student-accident-insurance.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/magazine/taxi-drivers-insurance.html</loc>
-    <lastmod>2026-09-16</lastmod>
+    <loc>https://ahz785.github.io/bimesina/magazine/taxi-drivers-insurance.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/magazine/third-party-renewal-notice.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/magazine/third-party-renewal-notice.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/vehicle/body.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/magazine/insurance-market-eight-months-1405.html</loc>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://bimetorabi.ir/pages/vehicle/third-party.html</loc>
-    <lastmod>2026-10-18</lastmod>
+    <loc>https://ahz785.github.io/bimesina/magazine/rasht-market-insurance-claim-1405.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/magazine/ai-insurance-fraud-1405.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ahz785.github.io/bimesina/magazine/paperless-insurance-claims-1405.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

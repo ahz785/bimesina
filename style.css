@@ -294,6 +294,78 @@ div#header {
     transition: background 0.3s ease-out;
 }
 
+/* دسکتاپ: ناوبار فلکس است تا دکمهٔ «حساب کاربری» هیچ‌وقت با float زیر منو نیفتد.
+   اگر منو جا نشد، آیتم‌ها خودشان به خط بعد می‌روند و دکمه همچنان سمت چپ می‌ماند. */
+@media (min-width: 769px) {
+    #mainNav > .navItems {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding-inline-start: 0;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    #mainNav > .navItems > .lastItem {
+        float: none;
+        margin-inline-start: auto;
+    }
+
+    #contactSubMenu {
+        right: auto;
+        left: 0;
+    }
+}
+
+/* عرض‌های متوسط: فاصلهٔ آیتم‌ها کمتر می‌شود تا کل منو در یک خط جا شود */
+@media (min-width: 769px) and (max-width: 1200px) {
+    #mainNav > .navItems > .navItem > .navLink {
+        padding: 12px 11px;
+        font-size: 15px;
+    }
+}
+
+/* در زوم ۱۵۰٪، عرض CSS صفحه کمتر می‌شود؛ فشرده‌سازی منو حساب کاربری را در همان ردیف نگه می‌دارد. */
+@media (min-width: 1201px) and (max-width: 1450px) {
+    #mainNav > .navItems {
+        flex-wrap: nowrap;
+        gap: 0;
+    }
+
+    #mainNav > .navItems > .navItem {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink {
+        padding: 9px 8px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle {
+        flex: 0 1 auto;
+    }
+
+    #mainNav .menuSeparator {
+        display: none;
+    }
+
+    #mainNav > .navItems > .navItem.navLogin {
+        flex: 0 0 auto;
+        margin-inline-start: auto;
+    }
+
+    #mainNav > .navItems > .navItem.navLogin > .navLink {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
+
 /* هاور حساب کاربری: فیروزه‌ای شیشه‌ای */
 .navLogin:hover {
     background: rgba(41,188,189,0.35);
@@ -322,43 +394,6 @@ div#header {
 .userIcon {
     vertical-align: middle;
     font-size: 15px;
-}
-
-/* نام و آواتار کاربر بعد از ورود، به‌جای آیکون حساب کاربری */
-.accountNavLink {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.accountNavAvatar {
-    width: 30px;
-    height: 30px;
-    flex: 0 0 auto;
-    border-radius: 50%;
-    background-color: rgba(41, 188, 189, 0.9);
-    background-position: center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    color: #04202a;
-    font-size: 12px;
-    font-weight: 700;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.accountNavAvatar.has-image {
-    color: transparent;
-}
-
-.accountNavText {
-    max-width: 150px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
 /* ============================================================
@@ -721,6 +756,37 @@ div#header {
 .hero-content p {
     font-size: clamp(14px, 2.2vw, 22px);
     margin-bottom: 30px;
+}
+
+/* اسلاید اول عکسِ پوستری است و متن خودش را دارد؛ پس متنِ رویش مخفی می‌شود (برای سئو و صفحه‌خوان می‌ماند)
+   و فقط دکمه گوشهٔ پایین عکس می‌نشیند تا روی نوشته‌های عکس نیفتد. */
+.hero-slide.hero-slide--poster img {
+    filter: none;
+}
+
+.hero-slide.hero-slide--poster .hero-content {
+    top: auto;
+    bottom: 5%;
+    left: auto;
+    right: 5%;
+    transform: none;
+    text-align: right;
+}
+
+.hero-slide.hero-slide--poster .hero-btn {
+    padding: 8px 20px;
+    font-size: 16px;
+}
+
+.hero-slide.hero-slide--poster .hero-content h1,
+.hero-slide.hero-slide--poster .hero-content p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
 /* دکمه روی اسلاید: شیشه‌ای فیروزه‌ای و قرصی */
@@ -1253,9 +1319,8 @@ textarea:focus-visible {
         align-items: center;
         justify-content: center;
         gap: 8px;
-        width: auto;
-        margin: 0 auto;
-        padding: 9px 20px;
+        width: 100%;
+        padding: 10px 14px;
         border: 0;
         border-radius: var(--radius);
         background: transparent;
@@ -1272,13 +1337,7 @@ textarea:focus-visible {
         display: flex;
         flex-direction: column;
         align-items: stretch;
-        max-width: 340px;
-        margin: 8px auto;
-        padding: 8px;
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.12);
-        border-radius: 14px;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        padding: 4px 0 10px;
     }
 
     #mainNav > .navItems > .navItem {
@@ -1379,6 +1438,257 @@ textarea:focus-visible {
     }
 }
 
+/* منوهای دسته‌بندی: کارت‌های یکدست در دسکتاپ و موبایل */
+.navCategoryIcon {
+    width: 1.25em;
+    color: var(--light-blue);
+    text-align: center;
+}
+
+.navArrow {
+    margin-inline-start: 5px;
+    font-size: 11px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.navLink:hover .navArrow,
+.navItem:focus-within > .navLink .navArrow,
+.navItem.sub-open > .navLink .navArrow,
+.navSubToggle:hover i,
+.navSubToggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.navLink:hover .navArrow,
+.navItem:focus-within > .navLink .navArrow,
+.navItem.sub-open > .navLink .navArrow {
+    color: var(--light-blue);
+}
+
+#mainNav .subMenu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: min(360px, calc(100vw - 24px));
+    min-width: 280px;
+    padding: 10px;
+    border-radius: 18px;
+    background: rgba(10, 18, 36, 0.97);
+}
+
+#mainNav .subMenu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 9px 11px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+    font-size: 14px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+#mainNav .subMenu a i {
+    width: 20px;
+    color: var(--light-blue);
+    text-align: center;
+}
+
+#mainNav .subMenu a:hover,
+#mainNav .subMenu a:focus-visible {
+    transform: translateY(-1px);
+    border-color: rgba(41, 188, 189, 0.42);
+    background: rgba(41, 188, 189, 0.12);
+    color: #fff;
+    font-size: 14px;
+}
+
+.navSubToggle {
+    display: none;
+}
+
+#mainNav .navItemWithToggle > .navSubToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+#mainNav .navSubToggle i {
+    font-size: 11px;
+    transition: transform 0.2s ease;
+}
+
+#mainNav .navSubToggle:hover,
+#mainNav .navSubToggle[aria-expanded="true"] {
+    color: var(--light-blue);
+}
+
+.insuranceTypeCard {
+    display: block;
+    color: #fff;
+}
+
+.insuranceTypeCard .cardHint {
+    color: #b9dada;
+}
+
+/* لینک‌های متنی مشخص‌اند اما با آبی تند و خط زیر پیش‌فرض دیده نمی‌شوند */
+.bodyProp a:not(.hero-btn):not(.navLink):not(.logo):not(.socialLink):not(.insuranceTypeCard):not(.navToggle):not(.navSubToggle):not([aria-label]) {
+    color: #b9dada;
+    border-bottom: 1px dotted rgba(185, 218, 218, 0.7);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.bodyProp a:not(.hero-btn):not(.navLink):not(.logo):not(.socialLink):not(.insuranceTypeCard):not(.navToggle):not(.navSubToggle):not([aria-label]):hover,
+.bodyProp a:not(.hero-btn):not(.navLink):not(.logo):not(.socialLink):not(.insuranceTypeCard):not(.navToggle):not(.navSubToggle):not([aria-label]):focus-visible {
+    color: #fff;
+    border-bottom-color: var(--light-blue);
+}
+
+/* دسترسی همیشگی به فرم ثبت درخواست در انتهای همهٔ صفحه‌ها */
+.requestCta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(calc(100% - 32px), 1100px);
+    margin: 34px auto 0;
+    padding: 16px 22px;
+    border: var(--glass-border);
+    border-radius: var(--radius);
+    background: rgba(41, 188, 189, 0.1);
+    color: #fff;
+}
+
+.requestCta p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.requestCta .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#contactForm {
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 768px) {
+    body.bodyProp {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    body.mobileMenuOpen .backToTopBtn {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    #mainNav .subMenu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        min-width: 0;
+        padding: 8px 4px 10px;
+        background: rgba(255, 255, 255, 0.035);
+    }
+
+    #mainNav .subMenu a {
+        min-height: 46px;
+        padding: 8px 9px;
+        border-color: rgba(255, 255, 255, 0.07);
+        background: rgba(10, 18, 36, 0.28);
+        font-size: 13px;
+    }
+
+    #mainNav .subMenu a:hover,
+    #mainNav .subMenu a:focus-visible {
+        font-size: 13px;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    #mainNav .navItemWithToggle > .navLink {
+        flex: 0 0 auto;
+        width: max-content;
+        max-width: calc(100% - 48px);
+    }
+
+    #mainNav .navSubToggle {
+        display: inline-flex;
+        flex: 0 0 40px;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-inline-start: 4px;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    #mainNav .navItem:not(.sub-open) > .subMenu {
+        display: none;
+    }
+
+    #mainNav .navItem.sub-open > .subMenu,
+    #mainNav .navItem.sub-open:hover > .subMenu {
+        display: grid;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle > .subMenu {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    #mainNav .navSubToggle i {
+        transition: transform 0.2s ease;
+    }
+
+    .requestCta {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 1100;
+        width: 100%;
+        margin: 0;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        border-width: 1px 0 0;
+        border-radius: 16px 16px 0 0;
+        background: rgba(10, 18, 36, 0.96);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+    }
+
+    .requestCta p {
+        display: none;
+    }
+
+    .requestCta .hero-btn {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .backToTopBtn {
+        right: 16px;
+        bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+}
+
 /* ============================================================
    تاریخ/منبع مقاله + سازگاری <picture>
    ============================================================ */
@@ -1401,4 +1711,139 @@ textarea:focus-visible {
 /* <picture> فقط پوشش است؛ چیدمان تصویر دقیقاً مثل قبل می‌ماند */
 picture {
     display: contents;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    #mainNav {
+        padding: 6px 10px;
+    }
+
+    .navToggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: var(--radius);
+        background: transparent;
+        color: #fff;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #mainNav > .navItems {
+        display: none;
+    }
+
+    #mainNav.menu-open > .navItems {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 4px 0 10px;
+    }
+
+    #mainNav > .navItems > .navItem {
+        display: block;
+        width: 100%;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink {
+        padding: 11px 12px;
+        border-radius: 10px;
+    }
+
+    #mainNav .menuSeparator {
+        display: none;
+    }
+
+    #mainNav .lastItem {
+        float: none;
+        margin-top: 8px;
+        text-align: center;
+    }
+
+    #mainNav .lastItem > .navLink {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    #mainNav .subMenu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        padding: 8px 4px 10px;
+        border: 0;
+        border-radius: 0;
+        background: rgba(255, 255, 255, 0.035);
+        box-shadow: none;
+        opacity: 1;
+        transform: none;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    #mainNav .subMenu a {
+        min-height: 46px;
+        padding: 8px 9px;
+        border-color: rgba(255, 255, 255, 0.07);
+        background: rgba(10, 18, 36, 0.28);
+        font-size: 13px;
+    }
+
+    #mainNav .subMenu a:hover,
+    #mainNav .subMenu a:focus-visible {
+        font-size: 13px;
+    }
+
+    #mainNav .navItemWithToggle > .navLink {
+        flex: 0 0 auto;
+        width: max-content;
+        max-width: calc(100% - 48px);
+    }
+
+    #mainNav .navSubToggle {
+        display: inline-flex;
+        flex: 0 0 40px;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-inline-start: 4px;
+        border: 0;
+        background: transparent;
+        color: #fff;
+        cursor: pointer;
+    }
+
+    #mainNav .navItem:not(.sub-open) > .subMenu {
+        display: none;
+    }
+
+    #mainNav .navItem:hover > .subMenu {
+        display: none;
+    }
+
+    #mainNav .navItem.sub-open > .subMenu,
+    #mainNav .navItem.sub-open:hover > .subMenu {
+        display: grid;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle > .subMenu {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    body.mobileMenuOpen .backToTopBtn {
+        opacity: 0;
+        pointer-events: none;
+    }
 }

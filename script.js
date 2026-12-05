@@ -590,72 +590,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 });
             });
         }
-
-        // ارسال تیکت پشتیبانی
-        const ticketBtn = document.getElementById("contactTicket");
-        const ticketStatus = document.getElementById("contactTicketStatus");
-        if (ticketBtn) {
-            ticketBtn.addEventListener("click", async () => {
-                if (!form.checkValidity()) {
-                    form.reportValidity();
-                    return;
-                }
-
-                const data = new FormData(form);
-                const value = (name) => (data.get(name) || "").toString().trim();
-                const config = window.SINA_CONFIG || {};
-                const apiBase = String(config.apiBaseUrl || "http://localhost:5153").replace(/\/+$/, "");
-
-                const original = ticketBtn.innerHTML;
-                ticketBtn.disabled = true;
-                ticketBtn.textContent = "در حال ارسال…";
-                if (ticketStatus) {
-                    ticketStatus.hidden = true;
-                    ticketStatus.textContent = "";
-                }
-
-                try {
-                    const response = await fetch(apiBase + "/api/support/tickets", {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json", Accept: "application/json" },
-                        body: JSON.stringify({
-                            name: value("name"),
-                            phone: value("phone"),
-                            subject: value("subject"),
-                            message: value("message"),
-                        }),
-                    });
-                    let payload = null;
-                    try {
-                        payload = await response.json();
-                    } catch {
-                        payload = null;
-                    }
-                    if (!response.ok) {
-                        throw new Error(
-                            (payload && (payload.message || payload.title)) ||
-                                "ارسال تیکت انجام نشد. لطفاً دوباره تلاش کنید."
-                        );
-                    }
-                    if (ticketStatus) {
-                        ticketStatus.hidden = false;
-                        ticketStatus.textContent =
-                            "✅ تیکت شما ثبت شد. به سرعت به تیکت شما پاسخ می‌دهیم.";
-                    }
-                    form.reset();
-                    lastMessage = "";
-                } catch (error) {
-                    if (ticketStatus) {
-                        ticketStatus.hidden = false;
-                        ticketStatus.textContent =
-                            "⚠️ " + (error.message || "ارسال تیکت انجام نشد.");
-                    }
-                } finally {
-                    ticketBtn.disabled = false;
-                    ticketBtn.innerHTML = original;
-                }
-            });
-        }
     }
 
     // صفحه ممکنه هنوز لود نشده باشه؛ هر جا آماده بود فرم رو وصل می‌کنیم
@@ -674,6 +608,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const getNav = () => document.getElementById("mainNav");
 
+    function closeSubMenus(keepItem) {
+        const nav = getNav();
+        if (!nav) return;
+
+        nav.querySelectorAll(".navItem.sub-open").forEach((item) => {
+            if (item === keepItem) return;
+            item.classList.remove("sub-open");
+            const link = item.querySelector(":scope > .navLink[aria-haspopup]");
+            if (link) link.setAttribute("aria-expanded", "false");
+            const subToggle = item.querySelector(":scope > .navSubToggle");
+            if (subToggle) subToggle.setAttribute("aria-expanded", "false");
+        });
+    }
+
     function closeMenu() {
         const nav = getNav();
         if (!nav) return;
@@ -682,11 +630,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const toggle = nav.querySelector(".navToggle");
         if (toggle) toggle.setAttribute("aria-expanded", "false");
+        document.body.classList.remove("mobileMenuOpen");
 
-        nav.querySelectorAll(".navItem.sub-open").forEach((item) => {
-            item.classList.remove("sub-open");
-            const link = item.querySelector(":scope > .navLink[aria-haspopup]");
-            if (link) link.setAttribute("aria-expanded", "false");
+        closeSubMenus();
+        nav.querySelectorAll(".navItem > .navLink[aria-haspopup]").forEach((link) => {
+            link.setAttribute("aria-expanded", "false");
+        });
+        nav.querySelectorAll(".navSubToggle").forEach((subToggle) => {
+            subToggle.setAttribute("aria-expanded", "false");
         });
     }
 
@@ -697,8 +648,23 @@ document.addEventListener("DOMContentLoaded", () => {
         // دکمه همبرگری
         const toggle = event.target.closest(".navToggle");
         if (toggle && nav.contains(toggle)) {
-            const open = nav.classList.toggle("menu-open");
-            toggle.setAttribute("aria-expanded", open ? "true" : "false");
+            const open = !nav.classList.contains("menu-open");
+            if (open) {
+                nav.classList.add("menu-open");
+                toggle.setAttribute("aria-expanded", "true");
+                document.body.classList.add("mobileMenuOpen");
+            } else {
+                closeMenu();
+            }
+            return;
+        }
+
+        const subToggle = event.target.closest(".navSubToggle");
+        if (subToggle && nav.contains(subToggle)) {
+            const item = subToggle.closest(".navItem");
+            const open = item.classList.toggle("sub-open");
+            closeSubMenus(open ? item : null);
+            subToggle.setAttribute("aria-expanded", open ? "true" : "false");
             return;
         }
 
@@ -708,6 +674,7 @@ document.addEventListener("DOMContentLoaded", () => {
             event.preventDefault();
             const item = parentLink.parentElement;
             const open = item.classList.toggle("sub-open");
+            closeSubMenus(open ? item : null);
             parentLink.setAttribute("aria-expanded", open ? "true" : "false");
             return;
         }
@@ -722,7 +689,5 @@ document.addEventListener("DOMContentLoaded", () => {
         if (event.key === "Escape") closeMenu();
     });
 
-    window.addEventListener("resize", () => {
-        if (window.innerWidth > 768) closeMenu();
-    });
+    window.addEventListener("resize", closeMenu);
 })();

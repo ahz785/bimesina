@@ -28,22 +28,23 @@
     <ul class="navItems" id="mainNavList">
         <li class="navItem">
             <a href="index.html" class="navLink">
-                <i class="fa-solid fa-angles-left navArrowColor"></i>
+                <i class="fa-solid fa-house navCategoryIcon"></i>
                 صفحه اصلی
             </a>
         </li>
         <span class="menuSeparator">|</span>
         <li class="navItem">
-            <a href="#" class="navLink" aria-haspopup="true" aria-expanded="false">
-                <i class="fa-solid fa-angles-left navArrowColor navArrow"></i>
+            <a href="auto.html" class="navLink" aria-haspopup="true" aria-expanded="false">
+                <i class="fa-solid fa-car-side navCategoryIcon"></i>
                 خودرو
+                <i class="fa-solid fa-chevron-down navArrow" aria-hidden="true"></i>
             </a>
             <div class="subMenu">
-                <a href="pages/vehicle/third-party.html" class="navLink">
+                <a href="third-party.html" class="navLink">
                     <i class="fa-solid  fa-car"></i>
                     شخص ثالث
                 </a>
-                <a href="pages/vehicle/body.html" class="navLink">
+                <a href="body.html" class="navLink">
                     <i class="fa-solid  fa-car-side"></i>
                     بدنه
                 </a>
@@ -51,50 +52,53 @@
         </li>
         <span class="menuSeparator">|</span>
         <li class="navItem">
-            <a href="#" class="navLink" aria-haspopup="true" aria-expanded="false">
-                <i class="fa-solid fa-angles-left navArrowColor navArrow"></i>
-
+            <a href="liability.html" class="navLink" aria-haspopup="true" aria-expanded="false">
+                <i class="fa-solid fa-shield-halved navCategoryIcon"></i>
                 مسئولیت
+                <i class="fa-solid fa-chevron-down navArrow" aria-hidden="true"></i>
             </a>
             <div class="subMenu">
-                <a href="pages/liability/employer-liability.html" class="navLink">
+                <a href="employer-liability.html" class="navLink">
                     <i class="fa-solid  fa-user-tie"></i>
                     کارفرما
                 </a>
-                <a href="pages/liability/general-liability.html" class="navLink">
+                <a href="general-liability.html" class="navLink">
                     <i class="fa-solid  fa-users"></i>
                     عمومی</a>
-                <a href="pages/liability/managers-liability.html" class="navLink">
+                <a href="managers-liability.html" class="navLink">
                     <i class="fa-solid  fa-user-check"></i>
                     مدیران</a>
-                <a href="pages/liability/professional-liability.html" class="navLink">
+                <a href="professional-liability.html" class="navLink">
                     <i class="fa-solid  fa-user-doctor"></i>
                     حرفه‌ای</a>
-                <a href="pages/liability/contractual-liability.html" class="navLink">
+                <a href="contractual-liability.html" class="navLink">
                     <i class="fa-solid  fa-file-signature"></i>
                     قراردادی</a>
             </div>
         </li>
         <span class="menuSeparator">|</span>
-        <li class="navItem">
-            <a href="#" class="navLink" aria-haspopup="true" aria-expanded="false">
-                <i class="fa-solid fa-angles-left navArrowColor navArrow"></i>
+        <li class="navItem navItemWithToggle">
+            <a href="fire.html" class="navLink">
+                <i class="fa-solid fa-fire navCategoryIcon"></i>
                 آتش‌سوزی
             </a>
-            <div class="subMenu">
-                <a href="pages/fire/fire-residential.html" class="navLink">
+            <button type="button" class="navSubToggle" aria-label="نمایش زیرمنوی آتش‌سوزی" aria-expanded="false" aria-controls="fireSubMenu">
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="subMenu" id="fireSubMenu">
+                <a href="fire-residential.html" class="navLink">
                     <i class="fa-solid  fa-building"></i>
                      مسکونی
                 </a>
-                <a href="pages/fire/fire-industrial.html" class="navLink">
+                <a href="fire-industrial.html" class="navLink">
                     <i class="fa-solid  fa-industry"></i>
                     صنعتی 
                 </a>
-                <a href="pages/fire/fire-nonindustrial.html" class="navLink">
+                <a href="fire-nonindustrial.html" class="navLink">
                     <i class="fa-solid  fa-fire"></i>
                      غیرصنعتی
                 </a>
-                <a href="pages/fire/fire-warehouse.html" class="navLink">
+                <a href="fire-warehouse.html" class="navLink">
                     <i class="fa-solid  fa-warehouse"></i>
                     انبار 
                 </a>
@@ -102,24 +106,25 @@
         </li>
         <span class="menuSeparator">|</span>
         <li class="navItem">
-            <a href="#" class="navLink" aria-haspopup="true" aria-expanded="false">
-                <i class="fa-solid fa-angles-left navArrowColor navArrow"></i>
+            <a href="engineering.html" class="navLink" aria-haspopup="true" aria-expanded="false">
+                <i class="fa-solid fa-helmet-safety navCategoryIcon"></i>
                 مهندسی
+                <i class="fa-solid fa-chevron-down navArrow" aria-hidden="true"></i>
             </a>
             <div class="subMenu">
-                <a href="pages/engineering/engineering-electronic.html" class="navLink">
+                <a href="engineering-electronic.html" class="navLink">
                     <i class="fa-solid  fa-mobile"></i>
                     تجهیزات الکترونیک
                 </a>
-                <a href="pages/engineering/engineering-contractors-risk.html" class="navLink">
+                <a href="engineering-contractors-risk.html" class="navLink">
                     <i class="fa-solid  fa-user-tie"></i>
                     تمام خطر پیمانکاران
                 </a>
-                <a href="pages/engineering/engineering-installation-risk.html" class="navLink">
+                <a href="engineering-installation-risk.html" class="navLink">
                     <i class="fa-solid  fa-house-crack"></i>
                     تمام خطر نصب
                 </a>
-                <a href="pages/engineering/engineering-building-quality.html" class="navLink">
+                <a href="engineering-building-quality.html" class="navLink">
                     <i class="fa-solid  fa-building"></i>
                     کیفیت ساختمان
                 </a>
@@ -127,20 +132,21 @@
         </li>
         <span class="menuSeparator">|</span>
         <li class="navItem">
-            <a href="#" class="navLink" aria-haspopup="true" aria-expanded="false">
-                <i class="fa-solid fa-angles-left navArrowColor navArrow"></i>
+            <a href="life.html" class="navLink" aria-haspopup="true" aria-expanded="false">
+                <i class="fa-solid fa-heart navCategoryIcon"></i>
                 عمر
+                <i class="fa-solid fa-chevron-down navArrow" aria-hidden="true"></i>
             </a>
             <div class="subMenu">
-                <a href="pages/life/life-pension.html" class="navLink">
+                <a href="life-pension.html" class="navLink">
                     <i class="fa-solid  fa-money-bill-trend-up"></i>
                     مستمری
                 </a>
-                <a href="pages/life/life-housewives.html" class="navLink">
+                <a href="life-housewives.html" class="navLink">
                     <i class="fa-solid  fa-person-dress"></i>
                     زنان خانه‌دار
                 </a>
-                <a href="pages/life/life-savings.html" class="navLink">
+                <a href="life-savings.html" class="navLink">
                     <i class="fa-solid  fa-dollar"></i>
                     پس‌انداز
                 </a>
@@ -148,18 +154,21 @@
         </li>
         <span class="menuSeparator">|</span>
         <li class="navItem">
-            <a href="pages/magazine/index.html" class="navLink">
-                <i class="fa-solid fa-angles-left navArrowColor "></i>
+            <a href="magazine/index.html" class="navLink">
+                <i class="fa-solid fa-newspaper navCategoryIcon"></i>
                 مجله بیمه
             </a>
         </li>
         <span class="menuSeparator">|</span>
-        <li class="navItem">
-            <a href="ourinfo.html" class="navLink" aria-haspopup="true" aria-expanded="false">
-                <i class="fa-solid fa-angles-left navArrowColor navArrow"></i>
+        <li class="navItem navItemWithToggle">
+            <a href="ourinfo.html" class="navLink">
+                <i class="fa-solid fa-phone navCategoryIcon"></i>
                 تماس با ما
             </a>
-            <div class="subMenu">
+            <button type="button" class="navSubToggle" aria-label="نمایش زیرمنوی تماس با ما" aria-expanded="false" aria-controls="contactSubMenu">
+                <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+            </button>
+            <div class="subMenu" id="contactSubMenu">
                 <a href="ourinfo.html" class="navLink">
                     <i class="fa-solid  fa-flag-checkered"></i>
                     اطلاعات تماس </a>
@@ -169,10 +178,9 @@
             </div>
         </li>
         <li class="navItem lastItem navLogin">
-            <a href="account.html" class="navLink accountNavLink" id="accountNavLink" aria-label="ورود، ثبت‌نام و پروفایل شخصی">
-                <span class="accountNavAvatar" id="accountNavAvatar" aria-hidden="true" hidden></span>
-                <span class="accountNavText" id="accountNavText">👤 حساب کاربری</span>
-                <i class="fa-solid fa-user-tie userIcon" id="accountNavIcon" aria-hidden="true"></i>
+            <a href="#" class="navLink ">
+                <i class="fa-solid fa-user userIcon" aria-hidden="true"></i>
+                حساب کاربری
             </a>
         </li>
 

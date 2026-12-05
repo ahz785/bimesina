@@ -4,8 +4,8 @@
  *     node tools/seo-enhance.mjs
  */
 
-/* آدرس نهایی سایت (GitHub Pages + دامنهٔ اختصاصی). اگر دامنه عوض شد فقط همین مقدار. */
-export const BASE = "https://bimetorabi.ir/";
+/* آدرس نهایی سایت (GitHub Pages). اگر دامنهٔ اختصاصی وصل شد، فقط همین مقدار را عوض کنید. */
+export const BASE = "https://ahz785.github.io/bimesina/";
 
 export const SITE_NAME = "بیمه سینا ۶۵۶۹";
 export const AGENCY_NAME = "بیمه سینا — نمایندگی ۶۵۶۹ همدان";
@@ -41,12 +41,7 @@ export function commonHead(prefix = "") {
 <link rel="stylesheet" href="${prefix}css/bootstrap/bootstrap.min.css" />
 <link rel="stylesheet" media="screen and (max-width: 576px)" href="${prefix}css/col.css" />
 <link rel="stylesheet" href="${prefix}style.css" />
-<link rel="stylesheet" href="${prefix}css/insurance-request.css" />
-<script src="${prefix}js/config.js"></script>
 <script src="${prefix}js/include.js"></script>
-<script src="${prefix}js/analytics.js" defer></script>
-<script src="${prefix}js/notifications.js" defer></script>
-<script src="${prefix}js/insurance-request.js" defer></script>
 <script src="${prefix}script.js" defer></script>
 <!-- common-head:end -->`;
 }
