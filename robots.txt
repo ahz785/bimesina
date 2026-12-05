@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404.html
 
-Sitemap: https://ahz785.github.io/bimesina/sitemap.xml
+Sitemap: https://bimetorabi.ir/sitemap.xml

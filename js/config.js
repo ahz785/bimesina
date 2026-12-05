@@ -21,7 +21,7 @@
     host === "";
 
   // آدرس API در حالت Production (بعد از راه‌اندازی بکاند این را عوض کنید)
-  var PROD_API_BASE = "https://bimetorabi.ir";
+  var PROD_API_BASE = "https://api.bimetorabi.ir";
 
   window.SINA_CONFIG = {
     apiBaseUrl: isLocal ? "http://localhost:5153" : PROD_API_BASE,

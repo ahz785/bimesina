@@ -4,8 +4,8 @@
  *     node tools/seo-enhance.mjs
  */
 
-/* آدرس نهایی سایت (GitHub Pages). اگر دامنهٔ اختصاصی وصل شد، فقط همین مقدار را عوض کنید. */
-export const BASE = "https://ahz785.github.io/bimesina/";
+/* آدرس نهایی سایت (GitHub Pages + دامنهٔ اختصاصی). اگر دامنه عوض شد فقط همین مقدار. */
+export const BASE = "https://bimetorabi.ir/";
 
 export const SITE_NAME = "بیمه سینا ۶۵۶۹";
 export const AGENCY_NAME = "بیمه سینا — نمایندگی ۶۵۶۹ همدان";
