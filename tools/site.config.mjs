@@ -22,7 +22,7 @@ export const SOCIAL = [
   "https://t.me/bimeh_torabi",
   "https://www.instagram.com/bimesina_torabi/",
   "https://eitaa.com/bimesina_torabi",
-  "https://ble.ir/join/3gy2TGpF9F",
+  "https://ble.ir/join/Aifqw2B5j4",
   "https://www.linkedin.com/in/sodabe-torabi-8057b22b3/",
 ];
 
