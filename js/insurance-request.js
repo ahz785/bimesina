@@ -98,19 +98,56 @@
     /* ------------------------------------------------------------
        تشخیص نوع بیمه از آدرس صفحه
        ------------------------------------------------------------ */
+    /*
+     * نقشهٔ نام فایل صفحات «فلت» (ساختار جدید سایت: همهٔ صفحات در ریشه) به
+     * نوع بیمه در API. مقادیر دقیقاً همان چیزی است که ساختار قبلی
+     * pages/<دسته>/<فایل>.html تولید می‌کرد تا داده‌های قبلی سازگار بمانند.
+     */
+    const FLAT_TYPES = {
+        "accident.html": "accident",
+        "cargo.html": "cargo",
+        "body.html": "vehicle/body",
+        "third-party.html": "vehicle/third-party",
+        "fire-industrial.html": "fire/fire-industrial",
+        "fire-nonindustrial.html": "fire/fire-nonindustrial",
+        "fire-residential.html": "fire/fire-residential",
+        "fire-warehouse.html": "fire/fire-warehouse",
+        "contractual-liability.html": "liability/contractual-liability",
+        "employer-liability.html": "liability/employer-liability",
+        "general-liability.html": "liability/general-liability",
+        "managers-liability.html": "liability/managers-liability",
+        "professional-liability.html": "liability/professional-liability",
+        "engineering-building-quality.html": "engineering/engineering-building-quality",
+        "engineering-contractors-risk.html": "engineering/engineering-contractors-risk",
+        "engineering-electronic.html": "engineering/engineering-electronic",
+        "engineering-installation-risk.html": "engineering/engineering-installation-risk",
+        "life-housewives.html": "life/life-housewives",
+        "life-pension.html": "life/life-pension",
+        "life-savings.html": "life/life-savings",
+    };
+
     function detectInsurance() {
         const pathname = window.location.pathname;
 
+        // ساختار قدیمی: /pages/<دسته>/<فایل>.html
         const category = pathname.match(
             /\/pages\/(vehicle|liability|fire|engineering|life)\/([^/]+)\.html$/i
         );
         const simple = pathname.match(/\/pages\/(accident|cargo)\.html$/i);
 
-        if (!category && !simple) return null;
+        let type = "";
 
-        const type = category
-            ? category[1].toLowerCase() + "/" + category[2].toLowerCase()
-            : simple[1].toLowerCase();
+        if (category) {
+            type = category[1].toLowerCase() + "/" + category[2].toLowerCase();
+        } else if (simple) {
+            type = simple[1].toLowerCase();
+        } else {
+            // ساختار جدید: صفحه‌های فلت در ریشهٔ سایت (مثل body.html)
+            const fileName = pathname.split("/").pop().toLowerCase();
+            type = FLAT_TYPES[fileName] || "";
+        }
+
+        if (!type) return null;
 
         const heading = document.querySelector("h1");
         let title = (heading ? heading.textContent : document.title.split("|")[0]) || "";

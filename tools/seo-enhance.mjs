@@ -46,7 +46,9 @@ const ARTICLES = {
   "magazine/carpet-weavers-social-insurance.html": { type: "خبر", fa: "۲۱ شهریور ۱۴۰۵", iso: "2026-09-12", source: "خبرگزاری مهر" },
 };
 
-const skip = new Set(["header.html", "footer.html", "404.html"]);
+// account.html و admin.html صفحهٔ پنل هستند: متاتگ noindex و اسکریپت‌های اختصاصی
+// خودشان را دارند، پس نه head مشترک و نه JSON-LD/canonical نباید رویشان نوشته شود.
+const skip = new Set(["header.html", "footer.html", "404.html", "account.html", "admin.html"]);
 const pages = fs
   .readdirSync(".")
   .filter((f) => f.endsWith(".html") && !f.startsWith("_") && !skip.has(f));

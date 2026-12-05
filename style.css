@@ -396,6 +396,43 @@ div#header {
     font-size: 15px;
 }
 
+/* نام و آواتار کاربر بعد از ورود، به‌جای آیکون حساب کاربری */
+.accountNavLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.accountNavAvatar {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background-color: rgba(41, 188, 189, 0.9);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #04202a;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.accountNavAvatar.has-image {
+    color: transparent;
+}
+
+.accountNavText {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 /* ============================================================
    زیرمنو
    ============================================================ */

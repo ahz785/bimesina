@@ -41,7 +41,12 @@ export function commonHead(prefix = "") {
 <link rel="stylesheet" href="${prefix}css/bootstrap/bootstrap.min.css" />
 <link rel="stylesheet" media="screen and (max-width: 576px)" href="${prefix}css/col.css" />
 <link rel="stylesheet" href="${prefix}style.css" />
+<link rel="stylesheet" href="${prefix}css/insurance-request.css" />
+<!-- تنظیمات اتصال به API (window.SINA_CONFIG) باید قبل از include.js بارگذاری شود -->
+<script src="${prefix}js/config.js"></script>
 <script src="${prefix}js/include.js"></script>
 <script src="${prefix}script.js" defer></script>
+<!-- سامانهٔ درخواست خرید بیمه (فقط در صفحات محصول فعال می‌شود) -->
+<script src="${prefix}js/insurance-request.js" defer></script>
 <!-- common-head:end -->`;
 }
