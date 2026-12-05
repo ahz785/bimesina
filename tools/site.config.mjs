@@ -48,5 +48,7 @@ export function commonHead(prefix = "") {
 <script src="${prefix}script.js" defer></script>
 <!-- سامانهٔ درخواست خرید بیمه (فقط در صفحات محصول فعال می‌شود) -->
 <script src="${prefix}js/insurance-request.js" defer></script>
+<!-- Umami Analytics — بدون کوکی و سازگار با حریم خصوصی -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="cb48014e-8b2d-471c-a2b6-0fe7001da689"></script>
 <!-- common-head:end -->`;
 }
