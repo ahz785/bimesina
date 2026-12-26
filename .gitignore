@@ -1,0 +1,18 @@
+node_modules/
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Project archives
+*.zip
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Local configuration
+appsettings.Development.json
+secrets.json

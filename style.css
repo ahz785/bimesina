@@ -1,0 +1,2937 @@
+/* ============================================================
+   متغیرهای رنگ، شیشه و گردی گوشه‌ها ــ همه چی از اینجا کنترل میشه
+   ============================================================ */
+/* تم روشن پیش‌فرض سایت است؛ حالت شب با data-theme="dark" روی html فعال می‌شود */
+:root{
+    color-scheme: light;
+    --main-blue: #142650;
+    --light-blue: #0d8a92;
+    --accent-bright: #0a7880;
+    --accent-pale: #0a636b;
+    --bg: #f4f8fc;
+    --bg-gradient: linear-gradient(155deg, #fafdff 0%, #eef5fb 45%, #f2f8fc 100%);
+    --grid-dot: rgba(20, 58, 96, 0.1);
+    --bg-star-opacity: 0;
+
+    --ink: #10233c;
+    --ink-soft: #2b4159;
+    --ink-muted: #4d6379;
+    --ink-faint: #788b9e;
+    --ink-ghost: #9aa9b8;
+
+    --glass-bg: rgba(255,255,255,0.72);
+    --glass-bg-hover: rgba(255,255,255,0.92);
+    --glass-border-color: rgba(16,45,78,0.12);
+    --glass-border: 1px solid var(--glass-border-color);
+    --glass-blur: blur(16px) saturate(140%);
+    --glass-shadow: 0 8px 28px rgba(23,58,102,0.10), inset 0 1px 0 rgba(255,255,255,0.8);
+
+    --surface-1: rgba(16,35,60,0.03);
+    --surface-2: rgba(16,35,60,0.045);
+    --surface-3: rgba(16,35,60,0.065);
+    --surface-4: rgba(16,35,60,0.085);
+    --track-bg: rgba(16,35,60,0.05);
+    --line-1: rgba(16,45,78,0.1);
+    --line-2: rgba(16,45,78,0.16);
+    --line-3: rgba(16,45,78,0.22);
+
+    --accent-bg-1: rgba(13,138,146,0.09);
+    --accent-bg-2: rgba(13,138,146,0.13);
+    --accent-bg-3: rgba(13,138,146,0.22);
+    --accent-bg-4: rgba(13,138,146,0.3);
+    --accent-border: rgba(13,138,146,0.38);
+    --accent-border-strong: rgba(13,138,146,0.6);
+    --focus-ring: rgba(13,138,146,0.18);
+
+    --primary-grad: linear-gradient(135deg, #0d8a92, #0a6d74);
+    --avatar-grad: linear-gradient(135deg, #0d8a92, #1a9fa6);
+    --warning-grad: linear-gradient(90deg, #e09a00, #f2c230);
+    --shadow-accent: rgba(13,138,146,0.3);
+    --primary-ink: #ffffff;
+    --skip-ink: #ffffff;
+
+    --hero-btn-bg: #0d8a92;
+    --hero-btn-bg-hover: #0b747c;
+    --hero-btn-color: #ffffff;
+    --hero-btn-border: 1px solid rgba(13,138,146,0.55);
+
+    --header-scrolled: rgba(255,255,255,0.86);
+    --submenu-bg: rgba(255,255,255,0.98);
+    --submenu-shadow: 0 12px 30px rgba(23,58,102,0.16);
+    --submenu-link-bg: rgba(16,35,60,0.035);
+    --submenu-link-border: rgba(16,45,78,0.1);
+
+    --input-bg: rgba(16,35,60,0.035);
+    --input-bg-focus: #ffffff;
+    --option-bg: #ffffff;
+    --modal-bg: linear-gradient(160deg, #ffffff, #f1f7fc);
+    --modal-shadow: 0 30px 80px rgba(23,58,102,0.25);
+    --backdrop: rgba(20,40,70,0.38);
+    --toast-bg: rgba(255,255,255,0.98);
+    --toast-shadow: 0 18px 48px rgba(23,58,102,0.22);
+    --mobile-cta-bg: rgba(255,255,255,0.94);
+    --mobile-submenu-bg: rgba(16,35,60,0.035);
+    --mobile-submenu-link-bg: rgba(255,255,255,0.72);
+    --mobile-submenu-link-border: rgba(16,45,78,0.08);
+
+    --link-color: #0a6f77;
+    --link-border: rgba(10,111,119,0.4);
+    --logo-filter: none;
+    --ring-track: rgba(16,45,78,0.14);
+    --ring-fill-1: #1d8fd6;
+    --ring-fill-2: #0d8a92;
+    --ring-glow: rgba(29,143,214,0.32);
+    --top-bg: linear-gradient(150deg, rgba(255,255,255,0.92), rgba(222,241,255,0.78) 55%, rgba(232,249,245,0.82));
+    --top-border: rgba(29,143,214,0.32);
+    --top-ink: #0c5f8d;
+    --top-hover: linear-gradient(150deg, rgba(255,255,255,0.98), rgba(207,234,255,0.92) 55%, rgba(220,247,240,0.92));
+    --sl-dot-bg: rgba(16,35,60,0.3);
+    --sl-dot-active: var(--light-blue);
+    --avatar-border: var(--bg);
+    --card-hover-shadow: 0 12px 24px rgba(23,58,102,0.14);
+    --select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2310233c' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+
+    --blob-a: rgba(13,138,146,0.16);
+    --blob-b: rgba(52,120,204,0.12);
+    --blob-c: rgba(41,188,189,0.1);
+    --glow: rgba(13,138,146,0.09);
+    --glow-core: rgba(29,143,214,0.13);
+    --beam-a: rgba(56,189,248,0.12);
+    --beam-b: rgba(13,138,146,0.11);
+    /* رنگ ذرات و حلقهٔ کلیک (سه‌گانهٔ RGB) که script.js می‌خونه */
+    --fx-1: 29, 143, 214;
+    --fx-2: 13, 138, 146;
+    --fx-3: 96, 165, 250;
+    --fx-ring: 29, 143, 214;
+
+    --danger-text: #a32443;
+    --danger-bg: rgba(214,51,89,0.08);
+    --danger-bg-strong: rgba(214,51,89,0.14);
+    --danger-border: rgba(214,51,89,0.32);
+    --danger-border-strong: rgba(214,51,89,0.55);
+    --success-text: #0b6b48;
+    --success-bg: rgba(20,160,105,0.09);
+    --success-bg-strong: rgba(20,160,105,0.17);
+    --success-border: rgba(20,160,105,0.32);
+    --success-border-strong: rgba(20,160,105,0.55);
+    --success-icon: #12a06a;
+    --success-soft: #0b6b48;
+    --warning-text: #8a5a00;
+    --warning-bg: rgba(217,148,0,0.1);
+    --warning-bg-strong: rgba(217,148,0,0.18);
+    --warning-border: rgba(217,148,0,0.36);
+    --warning-border-strong: rgba(217,148,0,0.6);
+    --purple-text: #5b3ec4;
+    --purple-bg: rgba(123,97,255,0.12);
+    --purple-border: rgba(123,97,255,0.34);
+    --teal-bright: #0a7880;
+    --red-bright: #d63359;
+    --red-soft: #b22c49;
+    --green-bright: #12a06a;
+    --accent-solid: #0d8a92;
+    --accent-solid-2: #0a6d74;
+    --accent-on: #ffffff;
+
+    --radius: 16px;          /* گوشه‌های کارت، ناوبار، فوتر، منو */
+    --radius-pill: 999px;    /* دکمه‌های قرصی */
+}
+
+/* پالت حالت شب (همان ظاهر تیرهٔ قبلی سایت) */
+html[data-theme="dark"]{
+    color-scheme: dark;
+    --light-blue: #29bcbd;
+    --accent-bright: #7ae4e5;
+    --accent-pale: #d8ffff;
+    --bg: #08101f;
+    --bg-gradient:
+        radial-gradient(900px 520px at 82% 0%, rgba(41,188,189,0.1), transparent 65%),
+        radial-gradient(1100px 700px at 10% 100%, rgba(90,80,230,0.1), transparent 65%),
+        linear-gradient(160deg, #0c1830 0%, #08101f 50%, #060b16 100%);
+    --grid-dot: rgba(150, 195, 255, 0.085);
+    --bg-star-opacity: 0.65;
+
+    --ink: #ffffff;
+    --ink-soft: rgba(255,255,255,0.85);
+    --ink-muted: rgba(255,255,255,0.65);
+    --ink-faint: rgba(255,255,255,0.42);
+    --ink-ghost: rgba(255,255,255,0.3);
+
+    --glass-bg: rgba(255,255,255,0.07);
+    --glass-bg-hover: rgba(255,255,255,0.16);
+    --glass-border-color: rgba(255,255,255,0.18);
+    --glass-blur: blur(14px) saturate(160%);
+    --glass-shadow: 0 8px 32px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+
+    --surface-1: rgba(255,255,255,0.035);
+    --surface-2: rgba(255,255,255,0.05);
+    --surface-3: rgba(255,255,255,0.07);
+    --surface-4: rgba(255,255,255,0.1);
+    --track-bg: rgba(0,0,0,0.18);
+    --line-1: rgba(255,255,255,0.1);
+    --line-2: rgba(255,255,255,0.16);
+    --line-3: rgba(255,255,255,0.2);
+
+    --accent-bg-1: rgba(41,188,189,0.1);
+    --accent-bg-2: rgba(41,188,189,0.14);
+    --accent-bg-3: rgba(41,188,189,0.35);
+    --accent-bg-4: rgba(41,188,189,0.5);
+    --accent-border: rgba(41,188,189,0.4);
+    --accent-border-strong: rgba(41,188,189,0.6);
+    --focus-ring: rgba(41,188,189,0.2);
+
+    --primary-grad: linear-gradient(135deg, #29bcbd, #1f8f9e);
+    --avatar-grad: linear-gradient(135deg, #29bcbd, #7ae4e5);
+    --warning-grad: linear-gradient(90deg, #ffb300, #ffd45e);
+    --shadow-accent: rgba(41,188,189,0.3);
+    --primary-ink: #04222a;
+    --skip-ink: #06202a;
+
+    --hero-btn-bg: rgba(41,188,189,0.3);
+    --hero-btn-bg-hover: rgba(41,188,189,0.5);
+    --hero-btn-color: #ffffff;
+    --hero-btn-border: var(--glass-border);
+
+    --header-scrolled: rgba(20,38,80,0.55);
+    --submenu-bg: rgba(10,18,36,0.97);
+    --submenu-shadow: 0 8px 20px rgba(13,30,64,0.18);
+    --submenu-link-bg: rgba(255,255,255,0.045);
+    --submenu-link-border: rgba(255,255,255,0.08);
+
+    --input-bg: rgba(255,255,255,0.06);
+    --input-bg-focus: rgba(255,255,255,0.1);
+    --option-bg: #0f1c3c;
+    --modal-bg: linear-gradient(160deg, rgba(18,32,58,0.98), rgba(9,17,34,0.98));
+    --modal-shadow: 0 30px 80px rgba(0,0,0,0.55);
+    --backdrop: rgba(3,8,20,0.72);
+    --toast-bg: rgba(12,34,28,0.97);
+    --toast-shadow: 0 18px 48px rgba(0,0,0,0.5);
+    --mobile-cta-bg: rgba(10,18,36,0.96);
+    --mobile-submenu-bg: rgba(255,255,255,0.035);
+    --mobile-submenu-link-bg: rgba(10,18,36,0.28);
+    --mobile-submenu-link-border: rgba(255,255,255,0.07);
+
+    --link-color: #b9dada;
+    --link-border: rgba(185,218,218,0.7);
+    --logo-filter: brightness(0) invert(1);
+    --ring-track: rgba(255,255,255,0.15);
+    --ring-fill-1: #38bdf8;
+    --ring-fill-2: #2dd4bf;
+    --ring-glow: rgba(56,189,248,0.5);
+    --top-bg: linear-gradient(150deg, rgba(56,189,248,0.2), rgba(255,255,255,0.06) 55%, rgba(45,212,191,0.14));
+    --top-border: rgba(125,211,252,0.42);
+    --top-ink: #eaf7ff;
+    --top-hover: linear-gradient(150deg, rgba(56,189,248,0.32), rgba(255,255,255,0.1) 55%, rgba(45,212,191,0.22));
+    --sl-dot-bg: rgba(255,255,255,0.4);
+    --sl-dot-active: #ffffff;
+    --avatar-border: var(--bg);
+    --card-hover-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    --select-arrow: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+
+    --blob-a: rgba(41,188,189,0.28);
+    --blob-b: rgba(90,80,230,0.22);
+    --blob-c: rgba(52,120,204,0.16);
+    --glow: rgba(41,188,189,0.12);
+    --glow-core: rgba(125,211,252,0.18);
+    --beam-a: rgba(56,189,248,0.16);
+    --beam-b: rgba(129,140,248,0.13);
+    --fx-1: 125, 211, 252;
+    --fx-2: 45, 212, 191;
+    --fx-3: 96, 165, 250;
+    --fx-ring: 125, 211, 252;
+
+    --danger-text: #ffd7df;
+    --danger-bg: rgba(255,99,132,0.12);
+    --danger-bg-strong: rgba(255,99,132,0.2);
+    --danger-border: rgba(255,99,132,0.45);
+    --danger-border-strong: rgba(255,99,132,0.7);
+    --success-text: #c9ffe8;
+    --success-bg: rgba(64,214,151,0.12);
+    --success-bg-strong: rgba(64,214,151,0.2);
+    --success-border: rgba(64,214,151,0.45);
+    --success-border-strong: rgba(64,214,151,0.7);
+    --success-icon: #63e6ac;
+    --success-soft: #9dffd0;
+    --warning-text: #ffd45e;
+    --warning-bg: rgba(255,193,7,0.1);
+    --warning-bg-strong: rgba(255,193,7,0.2);
+    --warning-border: rgba(255,193,7,0.4);
+    --warning-border-strong: rgba(255,193,7,0.7);
+    --purple-text: #c3b4ff;
+    --purple-bg: rgba(155,129,255,0.16);
+    --purple-border: rgba(155,129,255,0.35);
+    --teal-bright: #7ae4e5;
+    --red-bright: #ff6384;
+    --red-soft: #ff8ba3;
+    --green-bright: #40d697;
+    --accent-solid: #29bcbd;
+    --accent-solid-2: #1f8f9e;
+    --accent-on: #04222a;
+}
+
+/* لینک‌ها: تو کل سایت خط زیر نداشته باشن (جای دیگه‌ای لازم نیست دوباره بنویسی) */
+a{
+    text-decoration: none !important;
+}
+
+/* ============================================================
+   فونت
+   ============================================================ */
+
+/* فونت اصلی سایت */
+@font-face {
+    font-family: Estedad;
+    src: url("fonts/estedad.woff2") format("woff2"),
+         url("fonts/estedad.ttf") format("truetype");
+    font-display: swap;
+}
+
+/* ============================================================
+   تنظیمات پایه
+   ============================================================ */
+
+/* همه المنت‌ها: padding و border داخل عرض حساب بشن */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* اسکرول نرم برای لینک‌های داخل صفحه */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ============================================================
+   سطوح شیشه‌ای مشترک
+   هر المنتی که باید شیشه‌ای باشه اسمش رو اینجا اضافه کن
+   ============================================================ */
+#mainNav,
+.siteHeader,
+.insBoxItem,
+.footerBackground,
+.backToTopBtn,
+.sl-btn,
+.pageHero,
+.infoCard,
+.faqItem,
+.noteCard,
+.mapCard,
+.formCard {
+    background: var(--glass-bg);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: var(--glass-blur); /* برای Safari (ملکه) */
+    backdrop-filter: var(--glass-blur);
+}
+
+/* ============================================================
+   بدنه صفحه
+   ============================================================ */
+
+/* بدنه: گرادیان پایه (شرکتی و آرام). شبکهٔ نقطه‌ای، هاله‌ها و ستاره‌ها رو .bgFx می‌سازد */
+.bodyProp {
+    background-color: var(--bg);
+    background-image: var(--bg-gradient);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    color: var(--ink);
+    font-family: Estedad, sans-serif; /* بقیه المنت‌ها از اینجا ارث می‌برن */
+}
+
+/* فونت Estedad به‌زور برای تگ‌های متنی، تا reset.css/بوت‌استرپ عوضش نکنن (آیکون‌های <i> عمداً بیرونن) */
+.bodyProp :is(h1, h2, h3, h4, h5, h6, p, a, span, li, div, label, button, input, select, textarea) {
+    font-family: Estedad, sans-serif;
+}
+
+/* ============================================================
+   پس‌زمینه: گرادیان شرکتی + شبکهٔ نقطه‌ای محو + هاله‌ها و نورهای نرم
+   در حالت شب ستاره‌های کم‌نور هم اضافه می‌شوند (سبک و بدون Canvas سنگین).
+   المنت‌های هاله/نور را script.js می‌سازد؛ شبکه و ستاره‌ها با ::before/::after هستند.
+   همهٔ لایه‌ها آرام نفس می‌کشند و با موس جابه‌جا می‌شوند؛ در حالت «کاهش انیمیشن»
+   همه چیز ثابت و خوانا می‌ماند.
+   ============================================================ */
+
+/* لایه ثابت پشت کل صفحه: کلیک رو نمیگیره و پشت همه چیز قرار میگیره */
+.bgFx {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* شبکهٔ نقطه‌ای ریز که از مرکز به سمت لبه‌ها محو می‌شود */
+.bgFx::before {
+    content: "";
+    position: absolute;
+    inset: -30px;
+    background-image: radial-gradient(var(--grid-dot) 1px, transparent 1.4px);
+    background-size: 26px 26px;
+    -webkit-mask-image: radial-gradient(
+        ellipse 85% 72% at 50% 38%,
+        #000 0%,
+        rgba(0, 0, 0, 0.55) 48%,
+        transparent 88%
+    );
+    mask-image: radial-gradient(
+        ellipse 85% 72% at 50% 38%,
+        #000 0%,
+        rgba(0, 0, 0, 0.55) 48%,
+        transparent 88%
+    );
+    /* جابه‌جایی خیلی کم با موس + نفس‌کشیدن آرام */
+    transform: translate3d(
+        calc(var(--cx, 0) * -10px),
+        calc(var(--cy, 0) * -10px),
+        0
+    );
+    animation: gridBreathe 9s ease-in-out infinite alternate;
+}
+
+@keyframes gridBreathe {
+    from { opacity: 0.72; }
+    to { opacity: 1; }
+}
+
+/* ستاره‌های کم‌نور و آرام — فقط در تم شب دیده می‌شوند */
+.bgFx::after {
+    content: "";
+    position: absolute;
+    inset: -2%;
+    opacity: var(--bg-star-opacity);
+    transition: opacity 0.6s ease;
+    transform: translate3d(
+        calc(var(--cx, 0) * -18px),
+        calc(var(--cy, 0) * -14px),
+        0
+    );
+    background-image:
+        radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.85) 0 1px, transparent 1.6px),
+        radial-gradient(circle at 72% 14%, rgba(190, 225, 255, 0.75) 0 1px, transparent 1.5px),
+        radial-gradient(circle at 42% 68%, rgba(255, 255, 255, 0.6) 0 1px, transparent 1.4px),
+        radial-gradient(circle at 88% 58%, rgba(160, 210, 255, 0.7) 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 28% 86%, rgba(255, 255, 255, 0.55) 0 1px, transparent 1.5px);
+    background-size: 340px 300px, 420px 380px, 300px 330px, 480px 420px, 380px 360px;
+    background-repeat: repeat;
+    animation:
+        bgStarDrift 28s ease-in-out infinite alternate,
+        bgStarTwinkle 8s ease-in-out infinite alternate;
+}
+
+html:not([data-theme="dark"]) .bgFx::after {
+    animation: none;
+}
+
+@keyframes bgStarDrift {
+    from { translate: 0 0; }
+    to { translate: -12px -10px; }
+}
+
+@keyframes bgStarTwinkle {
+    from { opacity: calc(var(--bg-star-opacity) * 0.72); }
+    to { opacity: var(--bg-star-opacity); }
+}
+
+/* هاله‌ی رنگی: دایره‌ای که وسطش رنگیه و به لبه‌ش محو میشه.
+   --cx و --cy رو script.js (بین -0.5 تا 0.5) میده و --k شدت جابه‌جایی هر هاله‌ست.
+   انیمیشن روی translate/scale است تا با ترنسفورم موس تداخلی نداشته باشد. */
+.bgBlob {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate3d(
+        calc(-50% + var(--cx, 0) * var(--k, 0px)),
+        calc(-50% + var(--cy, 0) * var(--k, 0px)),
+        0
+    );
+}
+
+/* هاله فیروزه‌ای بالا راست */
+.blobA {
+    left: 82%;
+    top: 12%;
+    width: 64vmax;
+    height: 64vmax;
+    --k: 240px;
+    background: radial-gradient(closest-side, var(--blob-a), transparent);
+    animation: blobFloatA 18s ease-in-out infinite alternate;
+}
+
+/* هاله آبی/نیلی پایین چپ */
+.blobB {
+    left: 12%;
+    top: 88%;
+    width: 66vmax;
+    height: 66vmax;
+    --k: -210px;
+    background: radial-gradient(closest-side, var(--blob-b), transparent);
+    animation: blobFloatB 23s ease-in-out infinite alternate;
+}
+
+/* هاله فیروزه‌ای کم‌رنگ میانه */
+.blobC {
+    left: 28%;
+    top: 44%;
+    width: 58vmax;
+    height: 58vmax;
+    --k: -160px;
+    background: radial-gradient(closest-side, var(--blob-c), transparent);
+    animation: blobFloatC 27s ease-in-out infinite alternate;
+}
+
+@keyframes blobFloatA {
+    from { translate: 0 0; scale: 1; }
+    to { translate: -4vmax 3vmax; scale: 1.08; }
+}
+
+@keyframes blobFloatB {
+    from { translate: 0 0; scale: 1.04; }
+    to { translate: 4vmax -3vmax; scale: 0.96; }
+}
+
+@keyframes blobFloatC {
+    from { translate: 0 0; scale: 0.97; }
+    to { translate: -3vmax -3vmax; scale: 1.07; }
+}
+
+/* نورهای مورب و کشیدهٔ نرم (حس شفق) که آرام جابه‌جا می‌شوند */
+.bgBeam {
+    position: absolute;
+    border-radius: 50%;
+    transform: translate3d(
+            calc(-50% + var(--cx, 0) * var(--k, 0px)),
+            calc(-50% + var(--cy, 0) * var(--k, 0px)),
+            0
+        )
+        rotate(var(--rot, -22deg));
+}
+
+.beamA {
+    left: 74%;
+    top: 14%;
+    width: 78vmax;
+    height: 26vmax;
+    --k: 150px;
+    --rot: -24deg;
+    background: radial-gradient(closest-side, var(--beam-a), transparent);
+    animation: beamFloatA 20s ease-in-out infinite alternate;
+}
+
+.beamB {
+    left: 20%;
+    top: 80%;
+    width: 72vmax;
+    height: 24vmax;
+    --k: -130px;
+    --rot: 22deg;
+    background: radial-gradient(closest-side, var(--beam-b), transparent);
+    animation: beamFloatB 25s ease-in-out infinite alternate;
+}
+
+@keyframes beamFloatA {
+    from { translate: 0 0; scale: 1; }
+    to { translate: -5vmax 3vmax; scale: 1.1; }
+}
+
+@keyframes beamFloatB {
+    from { translate: 0 0; scale: 1.05; }
+    to { translate: 5vmax -3vmax; scale: 0.95; }
+}
+
+/* نور نرمی که دنبال نشانگر موس میاد (تا موس حرکت نکرده دیده نمیشه) */
+.bgGlow {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: clamp(180px, 18vmax, 340px);
+    height: clamp(180px, 18vmax, 340px);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--glow-core) 0%, var(--glow) 34%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.6s ease, filter 0.35s ease;
+    transform: translate3d(calc(var(--gx, 0px) - 50%), calc(var(--gy, 0px) - 50%), 0);
+}
+
+/* بعد از اولین حرکت موس، نور ظاهر میشه (کلاسش رو script.js میزنه) */
+.bgFx.active .bgGlow {
+    opacity: 1;
+}
+
+/* روی دکمه‌ها و لینک‌ها نور یه‌کم پررنگ‌تر میشه */
+body.cursor-hot .bgGlow {
+    filter: brightness(1.18) saturate(1.12);
+}
+
+/* ذرات دنبال‌کنندهٔ موس و افکت کلیک (Canvas سبک؛ script.js می‌سازد) */
+.fxDust {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 900;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+body.fx-ready .fxDust {
+    opacity: 0.85;
+}
+
+/* فقط رو دستگاه‌های موس‌دار: مرورگر لایه‌ها رو از قبل آماده نگه میداره تا حرکت روان باشه */
+@media (hover: hover) and (pointer: fine) {
+    .bgBlob,
+    .bgBeam,
+    .bgGlow {
+        will-change: transform;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bgFx::before,
+    .bgFx::after,
+    .bgBlob,
+    .bgBeam {
+        animation: none;
+    }
+
+    .fxDust {
+        display: none;
+    }
+}
+
+/* ============================================================
+   هدر (لوگو + شعار + آیکون‌های تماس)
+   ============================================================ */
+
+/* ردیف هدر: لوگو یه طرف، آیکون‌ها طرف دیگه */
+.topHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+/* بخش سمت چپ هدر: شعار + آیکون‌های تلفن */
+.leftHeader {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-right: 20px;
+    padding-left: 20px;
+    color: var(--ink);
+    font-size: 25px;
+}
+
+.leftHeader > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    color: var(--ink);
+    transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.leftHeader > a:hover,
+.leftHeader > a:focus-visible {
+    background: var(--surface-3);
+    color: var(--light-blue);
+    transform: translateY(-1px);
+}
+
+/* آیکون‌های تلفن تو هدر (موبایل و تلفن دفتر) */
+.SocialHeaderIcon {
+    color: var(--ink);
+    vertical-align: middle;
+    font-size: 30px;
+}
+
+/* لینک لوگو: عکس + اسم کنار هم، وسط‌چین عمودی */
+.logo {
+    padding-right: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    float: right;
+}
+
+/* متن «بیمه سینا» کنار لوگو */
+.title {
+    color: var(--ink) !important;
+    font-size: 25px;
+}
+
+/* هدر: عادی با صفحه اسکرول میشه و میره بالا (شیشه‌اش از بلاک مشترک میاد) */
+.siteHeader {
+    position: relative;
+    z-index: 1005; /* تا برچسب شناور کلید تم روی ناوبار چسبان نیفتد */
+    border-radius: var(--radius);
+}
+
+/* include.js هدر و ناوبار رو تو div#header میریزه. این div نباید جعبه بسازه،
+   وگرنه sticky ناوبار فقط تا آخر همین div کار میکنه و بعدش ناوبار هم با صفحه میره */
+div#header {
+    display: contents;
+}
+
+/* ============================================================
+   ناوبار
+   ============================================================ */
+
+/* ناوبار: شیشه، گرد و بعد از رفتن هدر، بالای صفحه می‌چسبه */
+#mainNav {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-radius: var(--radius);
+    transition: background 0.22s ease;
+}
+
+/* وقتی ناوبار به بالای صفحه چسبید، شیشه یه‌کم تیره‌تر میشه (کلاس scrolled رو script.js میزنه) */
+#mainNav.scrolled {
+    background: var(--header-scrolled);
+}
+
+/* لیست آیتم‌های ناوبار: بدون bullet */
+#mainNav > .navItems {
+    list-style: none;
+    margin: 0;
+}
+
+/* هر آیتم ناوبار: کنار هم، و مرجع موقعیت زیرمنو */
+#mainNav > .navItems > .navItem {
+    display: inline-block;
+    position: relative;
+}
+
+/* لینک هر آیتم ناوبار */
+#mainNav > .navItems > .navItem > .navLink {
+    display: block;
+    padding: 12px 23px;
+    color: var(--ink);
+    font-size: 16px;
+    position: relative;
+}
+
+/* خط فیروزه‌ای زیر لینک (قبل از هاور عرضش صفره) */
+#mainNav > .navItems > .navItem > .navLink::after {
+    content: "";
+    position: absolute;
+    right: 13px;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 3px;
+    background: var(--light-blue);
+    transition: all 0.4s ease;
+}
+
+/* هاور: خط زیرین باز میشه */
+#mainNav > .navItems > .navItem > .navLink:hover::after {
+    width: 85%;
+}
+
+/* خط | بین آیتم‌ها */
+.menuSeparator {
+    font-size: 24px;
+    vertical-align: middle;
+    color: var(--light-blue);
+}
+
+/* دکمه «حساب کاربری» که سمت چپ ناوبار میچسبه (شیشه‌ای و گرد) */
+.lastItem {
+    background: var(--surface-4);
+    border: var(--glass-border);
+    float: left;
+    border-radius: var(--radius);
+    transition: background 0.3s ease-out;
+}
+
+/* دسکتاپ: ناوبار فلکس است تا دکمهٔ «حساب کاربری» هیچ‌وقت با float زیر منو نیفتد.
+   اگر منو جا نشد، آیتم‌ها خودشان به خط بعد می‌روند و دکمه همچنان سمت چپ می‌ماند. */
+@media (min-width: 769px) {
+    #mainNav > .navItems {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        padding-inline-start: 0;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle {
+        display: inline-flex;
+        align-items: center;
+        flex-wrap: nowrap;
+    }
+
+    #mainNav > .navItems > .lastItem {
+        float: none;
+        margin-inline-start: auto;
+    }
+
+    #contactSubMenu {
+        right: auto;
+        left: 0;
+    }
+}
+
+/* عرض‌های متوسط: فاصلهٔ آیتم‌ها کمتر می‌شود تا کل منو در یک خط جا شود */
+@media (min-width: 769px) and (max-width: 1200px) {
+    #mainNav > .navItems > .navItem > .navLink {
+        padding: 12px 11px;
+        font-size: 15px;
+    }
+}
+
+/* در زوم ۱۵۰٪ یا عرض‌های متوسط، فشرده‌سازی منو حساب کاربری را در همان ردیف نگه می‌دارد. */
+@media (min-width: 1025px) and (max-width: 1450px) {
+    #mainNav > .navItems {
+        flex-wrap: nowrap;
+        gap: 0;
+    }
+
+    #mainNav > .navItems > .navItem {
+        flex: 0 1 auto;
+        min-width: 0;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink {
+        padding: 9px 8px;
+        font-size: 13px;
+        white-space: nowrap;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle {
+        flex: 0 1 auto;
+    }
+
+    #mainNav .menuSeparator {
+        display: none;
+    }
+
+    #mainNav > .navItems > .navItem.navLogin {
+        flex: 0 0 auto;
+        margin-inline-start: auto;
+    }
+
+    #mainNav > .navItems > .navItem.navLogin > .navLink {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
+
+/* هاور حساب کاربری: فیروزه‌ای شیشه‌ای */
+.navLogin:hover {
+    background: var(--accent-bg-3);
+}
+
+/* آیکون کوچیک فلش کنار آیتم‌ها */
+.navArrowColor {
+    color: var(--ink);
+    vertical-align: middle;
+    font-size: 12px;
+}
+
+/* فلش آیتم‌هایی که زیرمنو دارن (برای چرخش لازمه inline-block باشه) */
+.navArrow {
+    display: inline-block;
+    transition: transform 0.4s ease;
+}
+
+/* هاور: فلش ۹۰ درجه میچرخه و فیروزه‌ای میشه */
+.navLink:hover .navArrow {
+    transform: rotate(-90deg);
+    color: var(--light-blue);
+}
+
+/* آیکون کنار «حساب کاربری» */
+.userIcon {
+    vertical-align: middle;
+    font-size: 15px;
+}
+
+/* نام و آواتار کاربر بعد از ورود، به‌جای آیکون حساب کاربری */
+.accountNavLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.accountNavAvatar {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background-color: var(--accent-solid);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: var(--primary-ink);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.accountNavAvatar.has-image {
+    color: transparent;
+}
+
+.accountNavText {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* ============================================================
+   زیرمنو
+   ============================================================ */
+
+/* پنل زیرمنو: اول مخفیه، با هاور میاد (تقریباً مات، چون داخل ناوبار بلوره) */
+.subMenu {
+    position: absolute;
+    color: var(--ink);
+    top: 100%;
+    right: 0;
+    background: var(--submenu-bg);
+    border: var(--glass-border);
+    border-radius: var(--radius);
+    box-shadow: var(--submenu-shadow);
+    min-width: 200px;
+    padding: 8px 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    z-index: 999;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    pointer-events: none;
+    visibility: hidden;
+}
+
+/* هاور روی آیتم: زیرمنو ظاهر میشه */
+.navItem:hover > .subMenu {
+    display: block;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
+}
+
+/* لینک‌های داخل زیرمنو */
+.subMenu a {
+    display: block;
+    padding: 10px 16px;
+    color: var(--ink);
+    font-size: 15px;
+    transition: font-size 0.3s;
+}
+
+/* هاور لینک زیرمنو: بزرگ‌تر و فیروزه‌ای */
+.subMenu a:hover,
+.subMenu a:focus {
+    font-size: 18px;
+    color: var(--light-blue);
+}
+
+/* ============================================================
+   دکمه بازگشت به بالا + حلقه پیشرفت اسکرول
+   ============================================================ */
+
+/* دکمه گرد پایین صفحه: شیشه‌ای آبی، با حلقهٔ پیشرفت اسکرول دورش
+   (اول نامرئیه؛ بعد از ۲۰۰px اسکرول کلاس visible رو JS می‌زنه) */
+.backToTopBtn {
+    position: fixed;
+    bottom: 30px;
+    right: 28px;
+    width: 50px;
+    height: 50px;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--top-ink);
+    background: var(--top-bg);
+    border: 1px solid var(--top-border);
+    box-shadow:
+        0 12px 28px -14px var(--ring-glow),
+        var(--glass-shadow);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    backdrop-filter: blur(14px) saturate(160%);
+    cursor: pointer;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    overflow: visible;
+    transform: translateY(12px) scale(0.9);
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.25),
+        background 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.backToTopBtn.visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+
+/* درخشش کوچک دنبال نشانگر روی خود دکمه */
+.backToTopBtn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+        130px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.34),
+        transparent 72%
+    );
+}
+
+.backToTopBtn:hover::before {
+    opacity: 1;
+}
+
+.backToTopBtn:hover {
+    background: var(--top-hover);
+    border-color: var(--ring-fill-1);
+    transform: translateY(-3px);
+    box-shadow:
+        0 16px 34px -14px var(--ring-glow),
+        var(--glass-shadow);
+}
+
+.backToTopBtn:active {
+    transform: translateY(-1px) scale(0.95);
+}
+
+.backToTopIcon {
+    position: relative;
+    z-index: 1;
+    width: 22px;
+    height: 22px;
+    transition: transform 0.25s ease;
+}
+
+.backToTopBtn:hover .backToTopIcon {
+    transform: translateY(-2px);
+}
+
+/* حلقه SVG دور دکمه */
+.progress-ring {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: calc(100% + 10px);
+    height: calc(100% + 10px);
+    transform: rotate(-90deg); /* شروع از بالا */
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* حلقه کم‌رنگ پس‌زمینه (مسیر کامل) */
+.progress-ring-bg {
+    fill: none;
+    stroke: var(--ring-track);
+    stroke-width: 3;
+}
+
+/* حلقهٔ گرادیانی که با اسکرول پر میشه (JS مقدار dashoffset رو عوض میکنه) */
+.progress-ring-fill {
+    fill: none;
+    stroke: url(#topRingGrad);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 119.4; /* 2 * π * 19 */
+    stroke-dashoffset: 119.4;
+    transition: stroke-dashoffset 0.15s ease-out;
+    filter: drop-shadow(0 0 3px var(--ring-glow));
+}
+
+
+/* ============================================================
+   کارت‌های انواع بیمه
+   ============================================================ */
+
+/* متن «شرکت‌هایی که به ما اعتماد کرده‌اند» */
+.orgText {
+    margin: 10px auto;
+    font-size: 24px;
+    color: var(--ink);
+    text-align: center;
+}
+
+/* کارت هر بیمه (شیشه‌ای و گرد، رنگ و بلورش از بلاک مشترک میاد) */
+.insBoxItem {
+    width: 100%;
+    font-size: 20px;
+    color: var(--ink);
+    text-align: center;
+    border-radius: var(--radius);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+/* هاور کارت: میره بالا، سایه می‌گیره، شیشه روشن‌تر میشه */
+.insBoxItem:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--card-hover-shadow);
+    background: var(--glass-bg-hover);
+}
+
+/* آیکون بالای کارت: ۸۰×۸۰، هم‌اندازه، سفید خالص */
+.icon {
+    width: 80px;
+    height: 80px;
+    margin: 12px auto;
+    display: block;
+    padding: 6px;
+    object-fit: contain;
+    filter: var(--logo-filter);
+}
+
+/* جمله کوچیک زیر اسم بیمه تو کارت */
+.insBoxDetails {
+    display: block;
+    font-size: 15px;
+    padding-bottom: 10px;
+}
+
+/* ============================================================
+   فوتر
+   ============================================================ */
+
+/* فوتر: گوشه‌های گرد مثل ناوبار (شیشه‌اش از بلاک مشترک میاد) */
+.footerBackground {
+    border-radius: var(--radius);
+}
+
+/* خط جداکننده بالای متن کپی‌رایت */
+.lightFooterLine {
+    border-color: var(--line-2);
+}
+
+/* لینک آیکون‌های شبکه‌های مجازی فوتر (هم Font Awesome هم SVG): با هاور کمی میره بالا */
+.socialLink {
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.25s ease;
+}
+
+.socialLink:hover {
+    transform: translateY(-3px);
+}
+
+/* آیکون‌های SVG فوتر (بله، ایتا، لینکدین): هم‌اندازه آیکون‌های Font Awesome (fs-4) و هم‌رنگ آن‌ها.
+   فایل‌های SVG با رنگ تیره ذخیره شده‌اند تا در تم روشن تیره و با فیلتر تم شب سفید شوند. */
+.socialImg {
+    width: 1.5rem;
+    height: 1.5rem;
+    object-fit: contain;
+    filter: var(--logo-filter);
+}
+
+/* داخل دکمه‌های رنگی (تلگرام/ایتا/لینکدین در صفحهٔ تماس) آیکون‌ها در هر دو تم سفید بمانند */
+.hero-btn .socialImg {
+    filter: brightness(0) invert(1);
+}
+/* ============================================================
+   اسلایدر خودمون (بدون کتابخونه) ــ پایه مشترک برای هر دو اسلایدر
+   منطقش تو script.js هست؛ اینجا فقط ظاهرش
+   ============================================================ */
+
+/* قاب بیرونی اسلایدر (مرجع موقعیت فلش‌ها و نقطه‌ها). ارتفاعش رو هر اسلایدر خودش مشخص میکنه */
+.sl {
+    position: relative;
+}
+
+/* فوکوس کیبورد روی اسلایدر */
+.sl:focus-visible {
+    outline: 2px solid var(--light-blue);
+    outline-offset: 4px;
+    border-radius: var(--radius);
+}
+
+/* پنجره‌ای که اسلایدها توش میلغزن: کل قاب رو میگیره و بیرون‌زدگی‌ها بریده میشن */
+.sl-viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    touch-action: pan-y;          /* اسکرول عمودی صفحه سر جاش، کشیدن افقی مال اسلایدر */
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+
+/* موقع کشیدن با موس */
+.sl-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+/* هر اسلاید: روی هم چیده میشن و JS با transform جابه‌جاشون میکنه (از سمت شروعِ جهت صفحه، یعنی راست تو RTL) */
+.sl-slide {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: 100%;
+    will-change: transform;
+}
+
+/* قبل از اینکه JS راه بیفته فقط اولین اسلاید دیده بشه (بدون پرش) */
+.sl:not(.is-ready) .sl-slide:not(:first-child) {
+    opacity: 0;
+}
+
+/* عکس‌ها نباید خودشون درگ بشن */
+.sl-slide img {
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+/* فلش‌های قبلی/بعدی: دکمه گرد شیشه‌ای (شیشه از بلاک مشترک میاد) */
+.sl-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    font-size: 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+/* هاور فلش‌ها: شیشه روشن‌تر */
+.sl-btn:hover {
+    background: var(--glass-bg-hover);
+}
+
+/* فلش قبلی: ابتدای خط (راست تو RTL) */
+.sl-prev {
+    inset-inline-start: 20px;
+}
+
+/* فلش بعدی: انتهای خط (چپ تو RTL) */
+.sl-next {
+    inset-inline-end: 20px;
+}
+
+/* ردیف نقطه‌های پایین اسلایدر */
+.sl-dots {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    pointer-events: none;
+}
+
+/* هر نقطه: گرد و کم‌رنگ */
+.sl-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--sl-dot-bg);
+    cursor: pointer;
+    pointer-events: auto;
+    transition: background 0.3s, width 0.3s;
+}
+
+/* نقطه فعال: سفید و کشیده (قرصی) */
+.sl-dot.is-active {
+    width: 26px;
+    border-radius: var(--radius-pill);
+    background: var(--sl-dot-active);
+}
+
+/* ============================================================
+   اسلایدر اصلی (Hero)
+   ============================================================ */
+
+/* قاب اسلایدر بزرگ: نسبت ثابت ۱۶ به ۶، پس همه عکس‌ها دقیقاً هم‌اندازه‌ان (عدد نسبت رو عوض کنی ارتفاع عوض میشه) */
+.hero-slider {
+    width: 75%;
+    aspect-ratio: 16 / 6;
+    min-height: 260px;
+    margin: 10px auto;
+}
+
+/* عکس اسلاید: کل قاب رو پر میکنه و خودکار برش میخوره (هر اندازه‌ای باشه) */
+.hero-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center; /* اگه تو یه عکس سوژه بالاتره بنویس: object-position: center top */
+}
+
+/* پردهٔ گرادیان تیره از سمت راست تا متن روی هر عکسی خوانا باشد */
+.hero-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        to left,
+        rgba(6, 18, 38, 0.88) 0%,
+        rgba(6, 18, 38, 0.64) 32%,
+        rgba(6, 18, 38, 0.24) 64%,
+        rgba(6, 18, 38, 0) 100%
+    );
+}
+
+/* متن و دکمه روی عکس */
+.hero-content {
+    position: absolute;
+    top: 50%;
+    right: 6%;
+    z-index: 2;
+    max-width: 58%;
+    transform: translateY(-50%);
+    color: #fff;
+    text-align: right;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* تیتر بزرگ اسلاید (با اندازه صفحه کوچیک و بزرگ میشه) */
+.hero-content h1,
+.hero-content h2 {
+    font-size: clamp(22px, 4.2vw, 48px);
+    line-height: 1.35;
+    margin-bottom: 18px;
+}
+
+/* زیرتیتر اسلاید */
+.hero-content p {
+    font-size: clamp(14px, 2.2vw, 22px);
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+/* دکمه روی اسلاید: شیشه‌ای فیروزه‌ای و قرصی */
+.hero-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: var(--hero-btn-bg);
+    border: var(--hero-btn-border);
+    border-radius: var(--radius-pill);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    color: var(--hero-btn-color);
+    font-size: 18px;
+    transition: background 0.3s ease;
+}
+
+/* هاور دکمه: فیروزه‌ای پررنگ‌تر */
+.hero-btn:hover {
+    background: var(--hero-btn-bg-hover);
+}
+
+/* موبایل و تبلت (کمتر از ۷۶۸ پیکسل): اسلایدر بلندتر و بزرگ‌تر میشه تا متن توش جا بشه */
+@media (max-width: 768px) {
+    .hero-slider {
+        width: 94%;
+        aspect-ratio: 4 / 3;
+    }
+
+    .hero-slide::before {
+        background: linear-gradient(
+            to left,
+            rgba(6, 18, 38, 0.9) 0%,
+            rgba(6, 18, 38, 0.68) 52%,
+            rgba(6, 18, 38, 0.3) 100%
+        );
+    }
+
+    .hero-content {
+        right: 6%;
+        left: 6%;
+        max-width: none;
+    }
+
+    .hero-content h1,
+    .hero-content h2 {
+        margin-bottom: 10px;
+    }
+
+    .hero-content p {
+        margin-bottom: 16px;
+    }
+
+    .hero-content .hero-btn {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+
+    /* فلش‌ها در موبایل به گوشه‌های پایین می‌روند تا روی متن اسلاید نیفتند */
+    .hero-slider .sl-btn {
+        top: auto;
+        bottom: 12px;
+        width: 36px;
+        height: 36px;
+        transform: none;
+        font-size: 14px;
+    }
+
+    .hero-slider .sl-prev {
+        inset-inline-start: 14px;
+    }
+
+    .hero-slider .sl-next {
+        inset-inline-end: 14px;
+    }
+
+    .hero-slider .sl-dots {
+        bottom: 25px;
+    }
+}
+
+/* صفحه‌های خیلی کوچک: فلش‌ها پنهان و ناوبری با کشیدن و نقطه‌ها */
+@media (max-width: 420px) {
+    .hero-slider .sl-btn {
+        display: none;
+    }
+
+    .hero-slider .sl-dots {
+        bottom: 16px;
+    }
+}
+
+/* ============================================================
+   اسلایدر شرکت‌های همکار
+   ============================================================ */
+
+/* قاب اسلایدر شرکت‌ها: عرض محدود، وسط‌چین، ارتفاع ثابت */
+.orgSlider {
+    width: min(calc(100% - 32px), 1100px);
+    height: 110px;
+    margin: 0 auto;
+}
+
+/* هر اسلاید شرکت: لوگو وسط جعبه */
+.orgSlider .sl-slide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* لوگوی شرکت‌ها: همه تو یه جعبه هم‌اندازه و بدون کشیدگی (برش نمیخورن، کامل دیده میشن) */
+.orgSlider .sl-slide img {
+    width: 60%;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* کلاسی که تو HTML روی اسلایدهای شرکت‌ها هست: لوگوها رو سفید خالص میکنه */
+.sliderimg {
+    filter: var(--logo-filter);
+}
+
+
+/* ============================================================
+   تنظیمات دستی: هدر و ناوبار بدون سایه، و گوشه‌های چسبیده‌شون به هم
+   ============================================================ */
+
+/* هدر: گوشه و خط پایینش صاف تا به ناوبار بچسبه */
+.siteHeader {
+    border-bottom: 0 !important;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+/* ناوبار: گوشه و خط بالاش صاف تا به هدر بچسبه */
+#mainNav {
+    border-top: 0 !important;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    margin-top: 0;
+}
+
+/* هدر و ناوبار بدون سایه */
+.siteHeader,
+#mainNav {
+    box-shadow: none !important;
+}
+
+/* ============================================================
+   صفحه‌های داخلی (خودرو، مسئولیت، آتش‌سوزی و ...)
+   همه‌شون از همین کلاس‌ها استفاده می‌کنن، پس برای هر صفحه جدید فقط HTML می‌نویسی
+   ============================================================ */
+
+/* قاب اصلی محتوای صفحه: فاصله از ناوبار و فوتر */
+.pageWrap {
+    padding-top: 24px;
+    padding-bottom: 8px;
+}
+
+/* مسیر صفحه (خانه › خودرو › شخص ثالث) */
+.breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+    color: var(--ink-muted);
+    font-size: 14px;
+}
+
+/* لینک‌های مسیر صفحه */
+.breadcrumbs a {
+    color: var(--light-blue);
+}
+
+/* کارت بزرگ بالای صفحه: عنوان و توضیح کوتاه (شیشه‌اش از بلاک مشترک میاد) */
+.pageHero {
+    padding: 40px 28px;
+    border-radius: var(--radius);
+    text-align: center;
+    color: var(--ink);
+}
+
+/* عنوان اصلی صفحه (و عنوان کارت پایین صفحه) */
+.pageHero h1,
+.pageHero h2 {
+    font-size: clamp(26px, 4vw, 40px);
+    margin-bottom: 14px;
+}
+
+/* توضیح کوتاه زیر عنوان */
+.pageLead {
+    max-width: 760px;
+    margin: 0 auto 24px;
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 2;
+    color: var(--ink-soft);
+}
+
+/* هر بخش صفحه: فاصله از بخش قبلی */
+.pageSection {
+    margin-top: 40px;
+    color: var(--ink);
+}
+
+/* عنوان هر بخش با خط فیروزه‌ای کنارش */
+.pageSection > h2 {
+    margin-bottom: 20px;
+    padding-right: 14px;
+    border-right: 4px solid var(--light-blue);
+    font-size: clamp(20px, 3vw, 26px);
+}
+
+/* متن‌های توضیحی داخل بخش‌ها */
+.pageSection p {
+    line-height: 2;
+    color: var(--ink-soft);
+}
+
+/* کارت اطلاعات (پوشش‌ها، مراحل و ...): شیشه‌ای، هم‌قد داخل ردیف */
+.infoCard {
+    height: 100%;
+    padding: 22px;
+    border-radius: var(--radius);
+    color: var(--ink);
+    transition: transform 0.3s ease, background 0.3s ease;
+}
+
+/* هاور کارت: کمی بالا میاد و شیشه روشن‌تر میشه */
+.infoCard:hover {
+    transform: translateY(-4px);
+    background: var(--glass-bg-hover);
+}
+
+/* آیکون بالای کارت */
+.infoCard > i {
+    margin-bottom: 12px;
+    font-size: 30px;
+    color: var(--light-blue);
+}
+
+/* عنوان کارت */
+.infoCard h3 {
+    margin-bottom: 8px;
+    font-size: 19px;
+}
+
+/* متن کارت */
+.infoCard p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* شماره مرحله (دایره‌ی شیشه‌ای فیروزه‌ای) */
+.stepNum {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 12px;
+    border-radius: 50%;
+    background: var(--accent-bg-3);
+    border: var(--glass-border);
+    font-weight: bold;
+}
+
+/* لیست تیک‌دار (مدارک لازم، موارد بدون پوشش) */
+.checkList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* هر آیتم لیست: آیکون کنار متن */
+.checkList li {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    line-height: 1.9;
+}
+
+/* آیکون آیتم لیست */
+.checkList i {
+    margin-top: 6px;
+    color: var(--light-blue);
+}
+
+/* کارت تذکر (نکته‌های مهم): شیشه با لبه فیروزه‌ای */
+.noteCard {
+    margin-top: 16px;
+    padding: 18px 22px;
+    border-radius: var(--radius);
+    border-right: 4px solid var(--light-blue);
+    color: var(--ink-soft);
+    line-height: 2;
+}
+
+/* هر سؤال متداول (باز و بسته میشه، بدون JS) */
+.faqItem {
+    margin-bottom: 12px;
+    border-radius: var(--radius);
+    color: var(--ink);
+}
+
+/* تیتر سؤال */
+.faqItem summary {
+    padding: 16px 20px;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+/* جواب سؤال */
+.faqItem p {
+    margin: 0;
+    padding: 0 20px 18px;
+    line-height: 2;
+    color: var(--ink-soft);
+}
+
+/* دکمه‌های پایین صفحه کنار هم */
+.pageActions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+/* دکمه‌های داخل .pageActions: آیکون و متن هم‌تراز و کنار هم */
+.pageActions .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.6;
+    cursor: pointer;
+}
+
+/* آیکون‌های تصویری (بله، ایتا، لینکدین) داخل دکمه‌ها، هم‌اندازه آیکون‌های فونت */
+.pageActions .hero-btn .socialImg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+/* لینک‌های داخل کارت‌های اطلاعات (شماره تماس، آدرس و ...) */
+.infoCard a {
+    color: var(--light-blue);
+    transition: color 0.3s ease;
+}
+
+.infoCard a:hover,
+.infoCard a:focus {
+    color: var(--ink);
+}
+
+/* متن راهنمای کوچک پایین کارت */
+.cardHint {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--ink-muted);
+}
+
+/* شماره‌ها و متن‌های لاتین: از چپ به راست خوانده بشن */
+.ltrText {
+    display: inline-block;
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+
+/* قاب شیشه‌ای نقشه (شیشه‌اش از بلاک مشترک میاد) */
+.mapCard {
+    padding: 12px;
+    border-radius: var(--radius);
+    color: var(--ink);
+}
+
+/* نقشه: عرض کامل و ارتفاع متناسب با اندازه صفحه */
+.mapCard iframe {
+    display: block;
+    width: 100%;
+    height: clamp(280px, 45vw, 460px);
+    border: 0;
+    border-radius: calc(var(--radius) - 6px);
+}
+
+/* دکمه‌های زیر نقشه با فاصله از قاب */
+.mapCard + .pageActions {
+    margin-top: 16px;
+}
+
+/* کارت فرم تماس (شیشه‌اش از بلاک مشترک میاد) */
+.formCard {
+    padding: 26px;
+    border-radius: var(--radius);
+    color: var(--ink);
+}
+
+/* برچسب فیلدهای فرم */
+.contactForm .form-label {
+    margin-bottom: 6px;
+    font-size: 15px;
+    color: var(--ink-soft);
+}
+
+/* فیلدهای فرم: شیشه‌ای تیره به‌جای سفید پیش‌فرض بوت‌استرپ */
+.contactForm .form-control,
+.contactForm .form-select {
+    padding: 11px 14px;
+    background-color: var(--input-bg);
+    border: var(--glass-border);
+    border-radius: 12px;
+    color: var(--ink);
+    font-size: 15px;
+    box-shadow: none;
+}
+
+/* متن راهنمای داخل فیلدها */
+.contactForm .form-control::placeholder {
+    color: var(--ink-faint);
+}
+
+/* فوکوس فیلد: حاشیه فیروزه‌ای و هاله ملایم */
+.contactForm .form-control:focus,
+.contactForm .form-select:focus {
+    background-color: var(--input-bg-focus);
+    border-color: var(--light-blue);
+    color: var(--ink);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+/* لیست بازشوی «موضوع»: پس‌زمینه تیره برای گزینه‌ها */
+.contactForm .form-select option {
+    background-color: var(--option-bg);
+    color: var(--ink);
+}
+
+/* فلش سفید لیست بازشو + فاصله از متن (سمت چپ، چون متن راست‌چین است) */
+.contactForm .form-select {
+    background-image: var(--select-arrow);
+    background-repeat: no-repeat;
+    background-position: left 14px center;
+    background-size: 14px 10px;
+    padding-left: 38px;
+}
+
+/* کادر متن پیام: قابل تغییر ارتفاع، ولی نه کوچک‌تر از ۱۲۰ پیکسل */
+.contactForm textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* توضیح پایین فرم (نحوه ارسال پیام) */
+.formNote {
+    margin: 14px 0 0;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--ink-muted);
+}
+
+/* گزینه‌های پشتیبان ارسال پیام (وقتی واتساپ باز نشود یا JS خاموش باشد) */
+.formFallback {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line-1);
+}
+
+.formFallback[hidden] {
+    display: none;
+}
+
+.formFallbackActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.formFallbackActions .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 16px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.formFallbackActions .socialImg {
+    width: 1.15rem;
+    height: 1.15rem;
+}
+
+
+/* ============================================================
+   اصلاحات منوی موبایل، هیرو، دسترس‌پذیری و پرش به محتوا
+   (این بلوک آخر فایل است تا تنظیمات قبلی را بازنویسی کند)
+   ============================================================ */
+
+/* دکمه منو فقط در موبایل دیده می‌شود */
+.navToggle {
+    display: none;
+}
+
+/* فوکوس واضح برای استفاده با کیبورد */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--light-blue);
+    outline-offset: 3px;
+}
+
+/* باز شدن زیرمنو با کیبورد (Tab) در دسکتاپ */
+.navItem:focus-within > .subMenu {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+    visibility: visible;
+}
+
+/* تیتر اسلایدهایی که h2 شده‌اند، هم‌اندازه تیتر اول */
+.hero-content h2 {
+    font-size: clamp(22px, 4.2vw, 48px);
+    margin-bottom: 20px;
+}
+
+/* لینک پرش به محتوای اصلی (برای صفحه‌خوان و کیبورد) */
+.skipLink {
+    position: fixed;
+    top: -90px;
+    right: 16px;
+    z-index: 3000;
+    padding: 10px 18px;
+    border-radius: var(--radius);
+    background: var(--light-blue);
+    color: var(--skip-ink);
+    font-weight: 700;
+    transition: top 0.2s ease;
+}
+
+.skipLink:focus {
+    top: 12px;
+}
+
+@media (max-width: 768px) {
+    /* هدر موبایل: شعار پنهان، آیکون و لوگو جمع‌وجور */
+    .headerTagline {
+        display: none;
+    }
+
+    .topHeader {
+        padding: 8px 12px;
+    }
+
+    .leftHeader {
+        padding: 0 8px;
+        font-size: 15px;
+    }
+
+    .SocialHeaderIcon {
+        font-size: 22px;
+    }
+
+    .logo {
+        padding-right: 6px;
+        gap: 6px;
+    }
+
+    .logo img {
+        height: 28px;
+    }
+
+    .title {
+        font-size: 20px;
+    }
+
+    /* ناوبار: دکمه همبرگری و منوی کشویی */
+    #mainNav {
+        padding: 6px 10px;
+    }
+
+    .navToggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--ink);
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #mainNav > .navItems {
+        display: none;
+    }
+
+    #mainNav.menu-open > .navItems {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 4px 0 10px;
+    }
+
+    #mainNav > .navItems > .navItem {
+        display: block;
+        width: 100%;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink {
+        padding: 11px 12px;
+        border-radius: 10px;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink:hover {
+        background: var(--surface-3);
+    }
+
+    #mainNav .menuSeparator {
+        display: none;
+    }
+
+    #mainNav .lastItem {
+        float: none;
+        margin-top: 8px;
+        text-align: center;
+    }
+
+    #mainNav .lastItem > .navLink {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    /* زیرمنو در موبایل: داخل منو باز می‌شود، نه شناور */
+    #mainNav .subMenu {
+        position: static;
+        display: none;
+        min-width: 0;
+        padding: 2px 0 6px;
+        background: var(--mobile-submenu-bg);
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+    }
+
+    #mainNav .navItem.sub-open > .subMenu {
+        display: flex;
+    }
+
+    #mainNav .navItem:hover > .subMenu {
+        display: none;
+    }
+
+    #mainNav .navItem.sub-open:hover > .subMenu {
+        display: flex;
+    }
+
+    #mainNav .subMenu a {
+        padding: 9px 26px;
+        font-size: 14px;
+    }
+
+    #mainNav .subMenu a:hover,
+    #mainNav .subMenu a:focus {
+        font-size: 15px;
+    }
+
+    /* هیرو موبایل: متن خواناتر و دکمه داخل کادر */
+    .hero-slide img {
+        filter: brightness(55%);
+    }
+
+    .hero-content {
+        right: 5%;
+        left: 5%;
+        text-align: center;
+    }
+
+    .hero-content h1,
+    .hero-content h2 {
+        font-size: clamp(20px, 6vw, 30px);
+        margin-bottom: 12px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+        margin-bottom: 16px;
+    }
+
+    .hero-content .hero-btn {
+        max-width: 100%;
+        padding: 10px 18px;
+        font-size: 15px;
+        white-space: normal;
+    }
+}
+
+/* منوهای دسته‌بندی: کارت‌های یکدست در دسکتاپ و موبایل */
+.navCategoryIcon {
+    width: 1.25em;
+    color: var(--light-blue);
+    text-align: center;
+}
+
+.navArrow {
+    margin-inline-start: 5px;
+    font-size: 11px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.navLink:hover .navArrow,
+.navItem:focus-within > .navLink .navArrow,
+.navItem.sub-open > .navLink .navArrow,
+.navSubToggle:hover i,
+.navSubToggle[aria-expanded="true"] i {
+    transform: rotate(180deg);
+}
+
+.navLink:hover .navArrow,
+.navItem:focus-within > .navLink .navArrow,
+.navItem.sub-open > .navLink .navArrow {
+    color: var(--light-blue);
+}
+
+#mainNav .subMenu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    width: min(360px, calc(100vw - 24px));
+    min-width: 280px;
+    padding: 10px;
+    border-radius: 18px;
+    background: var(--submenu-bg);
+}
+
+#mainNav .subMenu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 9px 11px;
+    border: 1px solid var(--submenu-link-border);
+    border-radius: 12px;
+    background: var(--submenu-link-bg);
+    font-size: 14px;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+#mainNav .subMenu a i {
+    width: 20px;
+    color: var(--light-blue);
+    text-align: center;
+}
+
+#mainNav .subMenu a:hover,
+#mainNav .subMenu a:focus-visible {
+    transform: translateY(-1px);
+    border-color: var(--accent-border);
+    background: var(--accent-bg-2);
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.navSubToggle {
+    display: none;
+}
+
+#mainNav .navItemWithToggle > .navSubToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    transition: color 0.2s ease;
+    cursor: pointer;
+}
+
+#mainNav .navSubToggle i {
+    font-size: 11px;
+    transition: transform 0.2s ease;
+}
+
+#mainNav .navSubToggle:hover,
+#mainNav .navSubToggle[aria-expanded="true"] {
+    color: var(--light-blue);
+}
+
+.insuranceTypeCard {
+    display: block;
+    color: var(--ink);
+}
+
+.insuranceTypeCard .cardHint {
+    color: var(--link-color);
+}
+
+/* لینک‌های متنی مشخص‌اند اما با آبی تند و خط زیر پیش‌فرض دیده نمی‌شوند */
+.bodyProp a:not(.hero-btn):not(.navLink):not(.logo):not(.socialLink):not(.insuranceTypeCard):not(.navToggle):not(.navSubToggle):not([aria-label]) {
+    color: var(--link-color);
+    border-bottom: 1px dotted var(--link-border);
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.bodyProp a:not(.hero-btn):not(.navLink):not(.logo):not(.socialLink):not(.insuranceTypeCard):not(.navToggle):not(.navSubToggle):not([aria-label]):hover,
+.bodyProp a:not(.hero-btn):not(.navLink):not(.logo):not(.socialLink):not(.insuranceTypeCard):not(.navToggle):not(.navSubToggle):not([aria-label]):focus-visible {
+    color: var(--ink);
+    border-bottom-color: var(--light-blue);
+}
+
+/* دسترسی همیشگی به فرم ثبت درخواست در انتهای همهٔ صفحه‌ها */
+.requestCta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: min(calc(100% - 32px), 1100px);
+    margin: 34px auto 0;
+    padding: 16px 22px;
+    border: var(--glass-border);
+    border-radius: var(--radius);
+    background: var(--accent-bg-1);
+    color: var(--ink);
+}
+
+.requestCta p {
+    margin: 0;
+    line-height: 1.8;
+}
+
+.requestCta .hero-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#contactForm {
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 768px) {
+    body.bodyProp {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    body.mobileMenuOpen .backToTopBtn {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    #mainNav .subMenu {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        min-width: 0;
+        padding: 8px 4px 10px;
+        background: var(--mobile-submenu-bg);
+    }
+
+    #mainNav .subMenu a {
+        min-height: 46px;
+        padding: 8px 9px;
+        border-color: var(--mobile-submenu-link-border);
+        background: var(--mobile-submenu-link-bg);
+        font-size: 13px;
+    }
+
+    #mainNav .subMenu a:hover,
+    #mainNav .subMenu a:focus-visible {
+        font-size: 13px;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    #mainNav .navItemWithToggle > .navLink {
+        flex: 0 0 auto;
+        width: max-content;
+        max-width: calc(100% - 48px);
+    }
+
+    #mainNav .navSubToggle {
+        display: inline-flex;
+        flex: 0 0 40px;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-inline-start: 4px;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+    }
+
+    #mainNav .navItem:not(.sub-open) > .subMenu {
+        display: none;
+    }
+
+    #mainNav .navItem.sub-open > .subMenu,
+    #mainNav .navItem.sub-open:hover > .subMenu {
+        display: grid;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle > .subMenu {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    #mainNav .navSubToggle i {
+        transition: transform 0.2s ease;
+    }
+
+    .requestCta {
+        position: fixed;
+        inset-inline: 0;
+        bottom: 0;
+        z-index: 1100;
+        width: 100%;
+        margin: 0;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        border-width: 1px 0 0;
+        border-radius: 16px 16px 0 0;
+        background: var(--mobile-cta-bg);
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+    }
+
+    .requestCta p {
+        display: none;
+    }
+
+    .requestCta .hero-btn {
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .backToTopBtn {
+        right: 16px;
+        bottom: calc(82px + env(safe-area-inset-bottom));
+    }
+}
+
+/* ============================================================
+   تاریخ/منبع مقاله + سازگاری <picture>
+   ============================================================ */
+.articleMeta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 8px;
+    max-width: 760px;
+    margin: -10px auto 22px;
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--ink-muted);
+}
+
+.articleMeta time {
+    color: var(--light-blue);
+}
+
+/* <picture> فقط پوشش است؛ چیدمان تصویر دقیقاً مثل قبل می‌ماند */
+picture {
+    display: contents;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    #mainNav {
+        padding: 6px 10px;
+    }
+
+    .navToggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 10px 14px;
+        border: 0;
+        border-radius: var(--radius);
+        background: transparent;
+        color: var(--ink);
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    #mainNav > .navItems {
+        display: none;
+    }
+
+    #mainNav.menu-open > .navItems {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 4px 0 10px;
+    }
+
+    #mainNav > .navItems > .navItem {
+        display: block;
+        width: 100%;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink {
+        padding: 11px 12px;
+        border-radius: 10px;
+    }
+
+    #mainNav .menuSeparator {
+        display: none;
+    }
+
+    #mainNav .lastItem {
+        float: none;
+        margin-top: 8px;
+        text-align: center;
+    }
+
+    #mainNav .lastItem > .navLink {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    #mainNav .subMenu {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        padding: 8px 4px 10px;
+        border: 0;
+        border-radius: 0;
+        background: var(--mobile-submenu-bg);
+        box-shadow: none;
+        opacity: 1;
+        transform: none;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    #mainNav .subMenu a {
+        min-height: 46px;
+        padding: 8px 9px;
+        border-color: var(--mobile-submenu-link-border);
+        background: var(--mobile-submenu-link-bg);
+        font-size: 13px;
+    }
+
+    #mainNav .subMenu a:hover,
+    #mainNav .subMenu a:focus-visible {
+        font-size: 13px;
+    }
+
+    #mainNav .navItemWithToggle > .navLink {
+        flex: 0 0 auto;
+        width: max-content;
+        max-width: calc(100% - 48px);
+    }
+
+    #mainNav .navSubToggle {
+        display: inline-flex;
+        flex: 0 0 40px;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        margin-inline-start: 4px;
+        border: 0;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+    }
+
+    #mainNav .navItem:not(.sub-open) > .subMenu {
+        display: none;
+    }
+
+    #mainNav .navItem:hover > .subMenu {
+        display: none;
+    }
+
+    #mainNav .navItem.sub-open > .subMenu,
+    #mainNav .navItem.sub-open:hover > .subMenu {
+        display: grid;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle > .subMenu {
+        flex: 0 0 100%;
+        width: 100%;
+    }
+
+    body.mobileMenuOpen .backToTopBtn {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+/* ============================================================
+   تم روشن/شب: کلاس‌های بوت‌استرپ، فوتر و دکمهٔ تغییر تم
+   ============================================================ */
+
+.footer.text-light {
+    color: var(--ink) !important;
+}
+
+.footer .text-info {
+    color: var(--light-blue) !important;
+}
+
+.footer .socialLink {
+    color: var(--ink) !important;
+}
+
+.text-secondary {
+    color: var(--ink-muted) !important;
+}
+
+/* ============================================================
+   کلید روز/شب: یک صحنهٔ کوچک آسمان با خورشید/ماه لغزنده
+   (در همهٔ صفحه‌ها از header.html تزریق می‌شود)
+   ============================================================ */
+
+.themeSwitch {
+    --ts-w: 74px;
+    --ts-h: 38px;
+    --ts-pad: 3px;
+    --ts-knob: 32px;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    width: var(--ts-w);
+    height: var(--ts-h);
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    background: linear-gradient(135deg, #74c8ff 0%, #c9edff 52%, #fff0bf 100%);
+    box-shadow:
+        0 6px 18px rgba(54, 144, 210, 0.28),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 6px rgba(70, 145, 205, 0.18);
+    cursor: pointer;
+    overflow: visible;
+    isolation: isolate;
+    -webkit-tap-highlight-color: transparent;
+    transition: box-shadow 0.45s ease, border-color 0.45s ease, transform 0.22s ease;
+}
+
+.themeSwitch::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    z-index: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #07122e 0%, #16295e 55%, #35246e 100%);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+html[data-theme="dark"] .themeSwitch {
+    border-color: rgba(160, 205, 255, 0.34);
+    box-shadow:
+        0 6px 20px rgba(0, 6, 24, 0.55),
+        inset 0 1px 2px rgba(190, 225, 255, 0.28),
+        0 0 20px rgba(41, 188, 189, 0.28);
+}
+
+html[data-theme="dark"] .themeSwitch::before {
+    opacity: 1;
+}
+
+.themeSwitch:hover {
+    transform: translateY(-1px);
+}
+
+.themeSwitch:hover::before {
+    opacity: 0.94;
+}
+
+html[data-theme="dark"] .themeSwitch:hover {
+    box-shadow:
+        0 8px 22px rgba(0, 6, 24, 0.6),
+        inset 0 1px 2px rgba(190, 225, 255, 0.3),
+        0 0 26px rgba(41, 188, 189, 0.42);
+}
+
+.themeSwitch:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* صحنهٔ آسمان: ستاره‌ها و ابرها */
+.themeScene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.themeStars {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    background-image:
+        radial-gradient(circle at 16% 30%, #ffffff 0 1.2px, transparent 1.8px),
+        radial-gradient(circle at 34% 68%, #d7e8ff 0 1px, transparent 1.5px),
+        radial-gradient(circle at 50% 26%, #ffffff 0 1px, transparent 1.5px),
+        radial-gradient(circle at 62% 58%, #e8f2ff 0 1.3px, transparent 1.8px),
+        radial-gradient(circle at 76% 34%, #ffffff 0 0.9px, transparent 1.4px);
+}
+
+html[data-theme="dark"] .themeStars {
+    opacity: 1;
+    animation: themeTwinkle 2.8s ease-in-out infinite alternate;
+}
+
+@keyframes themeTwinkle {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+}
+
+.themeCloud {
+    position: absolute;
+    height: 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 8px -5px 0 -2px rgba(255, 255, 255, 0.92);
+    transition: opacity 0.35s ease, transform 0.45s ease;
+}
+
+.themeCloud1 {
+    width: 20px;
+    bottom: 7px;
+    inset-inline-end: 12px;
+}
+
+.themeCloud2 {
+    width: 13px;
+    bottom: 14px;
+    inset-inline-end: 27px;
+    opacity: 0.75;
+}
+
+html[data-theme="dark"] .themeCloud {
+    opacity: 0;
+    transform: translateY(8px);
+}
+
+/* گوی لغزنده: خورشید در روز، ماه در شب */
+.themeKnob {
+    position: absolute;
+    top: var(--ts-pad);
+    inset-inline-start: var(--ts-pad);
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: var(--ts-knob);
+    height: var(--ts-knob);
+    border-radius: 50%;
+    background-color: #ffd35c;
+    box-shadow:
+        inset 5px 5px 8px rgba(255, 255, 255, 0.68),
+        inset -4px -5px 8px rgba(214, 132, 0, 0.32),
+        0 4px 10px rgba(240, 160, 30, 0.45),
+        0 0 15px rgba(255, 196, 60, 0.55);
+    transition:
+        inset-inline-start 0.5s cubic-bezier(0.34, 1.4, 0.5, 1),
+        background-color 0.45s ease,
+        box-shadow 0.45s ease,
+        transform 0.25s ease;
+}
+
+html[data-theme="dark"] .themeKnob {
+    inset-inline-start: calc(var(--ts-w) - var(--ts-knob) - var(--ts-pad) - 2px);
+    background-color: #dbe8ff;
+    box-shadow:
+        inset 5px 5px 8px rgba(255, 255, 255, 0.8),
+        inset -4px -5px 8px rgba(98, 134, 220, 0.32),
+        0 4px 12px rgba(0, 6, 24, 0.5),
+        0 0 17px rgba(140, 190, 255, 0.65);
+}
+
+.themeSwitch:hover .themeKnob {
+    transform: scale(1.08);
+}
+
+.themeSwitch:active .themeKnob {
+    transform: scale(0.94);
+}
+
+.themeKnobSun,
+.themeKnobMoon {
+    position: absolute;
+    font-size: 15px;
+    line-height: 1;
+    pointer-events: none;
+    transition: opacity 0.32s ease, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.themeKnobSun {
+    color: #925200;
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+.themeKnobMoon {
+    color: #1a2c5e;
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.3);
+}
+
+html[data-theme="dark"] .themeKnobSun {
+    opacity: 0;
+    transform: rotate(90deg) scale(0.3);
+}
+
+html[data-theme="dark"] .themeKnobMoon {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+}
+
+/* برچسب شناور هنگام هاور/فوکوس */
+.themeSwitch::after {
+    content: attr(data-tip);
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    z-index: 30;
+    padding: 5px 11px;
+    border: var(--glass-border);
+    border-radius: 999px;
+    background: var(--submenu-bg);
+    color: var(--ink);
+    box-shadow: var(--submenu-shadow);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, -4px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.themeSwitch:hover::after,
+.themeSwitch:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
+
+@media (max-width: 768px) {
+    .leftHeader {
+        gap: 4px;
+    }
+
+    .leftHeader > a {
+        width: 34px;
+        height: 34px;
+    }
+
+    .themeSwitch {
+        --ts-w: 60px;
+        --ts-h: 32px;
+        --ts-pad: 3px;
+        --ts-knob: 26px;
+    }
+
+    .themeKnobSun,
+    .themeKnobMoon {
+        font-size: 12px;
+    }
+}
+
+/* ============================================================
+   دکمه‌های شیشه‌ای: درخشش نرم دنبال موس
+   ============================================================ */
+.hero-btn {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+        140px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.28),
+        transparent 72%
+    );
+}
+
+.hero-btn:hover::before {
+    opacity: 1;
+}
+
+.sl-btn {
+    overflow: hidden;
+}
+
+.sl-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(
+        100px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.32),
+        transparent 72%
+    );
+}
+
+.sl-btn:hover::before {
+    opacity: 1;
+}
+
+/* ============================================================
+   منوی اصلی: یکدست‌سازی فاصله‌ها و فلش‌ها
+   ============================================================ */
+.userIcon {
+    color: var(--light-blue);
+}
+
+@media (min-width: 769px) {
+    /* در دسکتاپ هر دو نوع آیتم زیرمنو دار یک شکل و اندازه‌اند؛ دکمهٔ جدا فقط مال موبایل است */
+    #mainNav .navItemWithToggle > .navSubToggle {
+        display: none;
+    }
+
+    #mainNav > .navItems {
+        gap: 2px;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        white-space: nowrap;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink > .navCategoryIcon {
+        flex: 0 0 auto;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink > .navArrow {
+        flex: 0 0 auto;
+        margin-inline-start: 2px;
+    }
+
+    #mainNav .menuSeparator {
+        opacity: 0.55;
+        user-select: none;
+    }
+
+    /* حساب کاربری در عرض‌های متوسط هم مرتب بماند */
+    #mainNav > .navItems > .navItem.navLogin > .navLink {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 1024px) {
+    /* موبایل/تبلت: آیکون و متن راست‌چین، فلش همهٔ ردیف‌ها در یک ستون سمت چپ */
+    #mainNav > .navItems > .navItem {
+        float: none;
+        width: 100%;
+    }
+
+    #mainNav > .navItems {
+        gap: 2px;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 46px;
+        padding: 6px 12px;
+        border-radius: 12px;
+        text-align: right;
+        line-height: 1.6;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink > .navCategoryIcon {
+        flex: 0 0 1.35em;
+        width: 1.35em;
+        font-size: 1.05em;
+    }
+
+    #mainNav > .navItems > .navItem > .navLink > .navArrow {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        margin-inline-start: auto;
+        margin-inline-end: 0;
+        font-size: 12px;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    #mainNav > .navItems > .navItem.navItemWithToggle > .navLink {
+        flex: 1 1 auto;
+        width: auto;
+        max-width: none;
+    }
+
+    /* در موبایل فلشِ داخل لینک برای آیتم‌های دارای دکمه مخفی و با دکمهٔ کنارش (هم‌اندازهٔ بقیه) جایگزین می‌شود */
+    #mainNav > .navItems > .navItem.navItemWithToggle > .navLink > .navArrow {
+        display: none;
+    }
+
+    #mainNav .navItemWithToggle > .navSubToggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 34px;
+        width: 34px;
+        height: 34px;
+        margin: 0;
+        margin-inline-start: 8px;
+        margin-inline-end: 12px;
+        padding: 0;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--ink);
+    }
+
+    #mainNav .navSubToggle i {
+        font-size: 12px;
+    }
+
+    #mainNav .navSubToggle:hover,
+    #mainNav .navSubToggle:focus-visible {
+        background: var(--surface-3);
+        color: var(--light-blue);
+    }
+
+    #mainNav .lastItem {
+        float: none;
+        width: 100%;
+        margin-top: 8px;
+        text-align: center;
+    }
+
+    #mainNav .lastItem > .navLink {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .backToTopBtn {
+        right: 16px;
+        bottom: calc(82px + env(safe-area-inset-bottom));
+        width: 46px;
+        height: 46px;
+    }
+}

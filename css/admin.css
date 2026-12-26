@@ -1,0 +1,784 @@
+/* ============================================================
+   پنل مدیریت کاربران
+   هماهنگ با تم شیشه‌ای صفحهٔ حساب کاربری
+   ============================================================ */
+
+.adminPage {
+    max-width: 1320px;
+}
+
+.adminHero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.adminHeroActions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.adminGhostBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 11px;
+    background: var(--surface-2);
+    color: var(--ink-soft);
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.adminGhostBtn:hover:not(:disabled) {
+    border-color: var(--accent-border-strong);
+    background: var(--accent-bg-2);
+    color: var(--ink);
+}
+
+.adminGhostBtn:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.adminGhostBtn.danger:hover:not(:disabled) {
+    border-color: var(--danger-border-strong);
+    background: var(--danger-bg-strong);
+}
+
+/* کارت دسترسی غیرمجاز */
+.adminGateCard {
+    max-width: 520px;
+    margin: 28px auto;
+    padding: 36px 26px;
+    text-align: center;
+}
+
+.gateIcon {
+    margin-bottom: 14px;
+    font-size: 42px;
+    color: var(--light-blue);
+}
+
+.adminGateCard h2 {
+    margin: 0 0 8px;
+    font-size: 21px;
+}
+
+.adminGateCard p {
+    margin: 0 0 22px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--ink-muted);
+}
+
+.gateLink {
+    max-width: 260px;
+    margin: 0 auto;
+    text-decoration: none;
+}
+
+/* ------------------------------------------------------------
+   کارت‌های آمار
+   ------------------------------------------------------------ */
+.adminStats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.statCard {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 15px 16px;
+    border: 1px solid var(--line-1);
+    border-radius: 15px;
+    background: var(--surface-2);
+    color: var(--ink);
+    text-align: right;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.statCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-border);
+    background: var(--accent-bg-1);
+}
+
+.statIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    margin-bottom: 6px;
+    border-radius: 10px;
+    background: var(--accent-bg-2);
+    color: var(--teal-bright);
+    font-size: 14px;
+}
+
+.statValue {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+}
+
+.statCard.teal .statIcon {
+    background: var(--accent-bg-2);
+    color: var(--teal-bright);
+}
+
+.statCard.red .statIcon {
+    background: var(--danger-bg-strong);
+    color: var(--red-soft);
+}
+
+.statCard.amber .statIcon {
+    background: var(--warning-bg-strong);
+    color: var(--warning-text);
+}
+
+.statCard.purple .statIcon {
+    background: var(--purple-bg);
+    color: var(--purple-text);
+}
+
+/* ------------------------------------------------------------
+   تب‌های کاربران / درخواست‌های خرید
+   ------------------------------------------------------------ */
+.adminTabs {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 6px;
+    border: 1px solid var(--line-1);
+    border-radius: 14px;
+    background: var(--surface-1);
+    overflow-x: auto;
+}
+
+.adminTab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.adminTab:hover {
+    color: var(--ink);
+    background: var(--surface-3);
+}
+
+.adminTab.is-active {
+    border-color: var(--accent-border);
+    background: var(--accent-bg-2);
+    color: var(--accent-pale);
+}
+
+.tabBadge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--radius-pill);
+    background: var(--red-bright);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.tabBadge[hidden] {
+    display: none;
+}
+
+/* ------------------------------------------------------------
+   پنل جدول
+   ------------------------------------------------------------ */
+.adminPanelCard {
+    margin-top: 18px;
+    padding: 22px;
+}
+
+.adminToolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+}
+
+.adminSearch {
+    position: relative;
+    flex: 1 1 300px;
+}
+
+.adminSearch i {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    color: var(--ink-faint);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.adminSearch .form-control {
+    padding-right: 38px;
+}
+
+.adminFilters {
+    display: flex;
+    gap: 10px;
+    flex: 1 1 auto;
+    justify-content: flex-end;
+}
+
+.adminToolbar .form-control {
+    padding: 9px 13px;
+    background-color: var(--input-bg);
+    border: var(--glass-border);
+    border-radius: 11px;
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.adminToolbar .form-control:focus {
+    background-color: var(--input-bg-focus);
+    border-color: var(--light-blue);
+    color: var(--ink);
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.adminToolbar select.form-control option {
+    background: var(--option-bg);
+    color: var(--ink);
+}
+
+.adminTableWrap {
+    position: relative;
+    overflow-x: auto;
+    border: 1px solid var(--line-1);
+    border-radius: 14px;
+}
+
+.adminTable {
+    width: 100%;
+    min-width: 860px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.adminTable thead th {
+    padding: 12px 10px;
+    background: var(--surface-2);
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.adminTable tbody td {
+    padding: 11px 10px;
+    border-top: 1px solid var(--line-1);
+    vertical-align: middle;
+    color: var(--ink-soft);
+}
+
+.adminTable tbody tr {
+    transition: background 0.18s ease;
+}
+
+.adminTable tbody tr:hover {
+    background: var(--accent-bg-1);
+}
+
+.adminTable tbody tr.is-inactive {
+    opacity: 0.62;
+}
+
+.userCell {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 145px;
+}
+
+.tableAvatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--avatar-grad);
+    background-size: cover;
+    background-position: center;
+    color: var(--primary-ink);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.userCellText {
+    min-width: 0;
+}
+
+.userCellName {
+    display: block;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 135px;
+}
+
+.userCellPhone {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    direction: ltr;
+    text-align: right;
+}
+
+.cellMuted {
+    color: var(--ink-faint);
+    direction: ltr;
+    text-align: right;
+    font-size: 12px;
+}
+
+.cellStack {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 150px;
+}
+
+.cellStack .cellMuted {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.statusBadge,
+.roleBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.statusBadge.active {
+    background: var(--success-bg);
+    color: var(--success-soft);
+    border: 1px solid var(--success-border);
+}
+
+.statusBadge.inactive {
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    border: 1px solid var(--danger-border);
+}
+
+.roleBadge {
+    background: var(--surface-3);
+    color: var(--ink-muted);
+    border: 1px solid var(--line-1);
+}
+
+.roleBadge.admin {
+    background: var(--purple-bg);
+    color: var(--purple-text);
+    border-color: var(--purple-border);
+}
+
+/* وضعیت درخواست‌های خرید */
+.reqStatus {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.reqStatus.new {
+    border: 1px solid var(--warning-border);
+    background: var(--warning-bg);
+    color: var(--warning-text);
+}
+
+.reqStatus.contacted {
+    border: 1px solid var(--accent-border);
+    background: var(--accent-bg-2);
+    color: var(--accent-pale);
+}
+
+.reqStatus.done {
+    border: 1px solid var(--success-border);
+    background: var(--success-bg);
+    color: var(--success-soft);
+}
+
+.requestTable {
+    min-width: 900px;
+}
+
+.requestInsurance {
+    display: block;
+    min-width: 120px;
+    max-width: 170px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.requestType {
+    display: block;
+    margin-top: 2px;
+    font-size: 10.5px;
+    color: var(--ink-faint);
+    direction: ltr;
+    text-align: right;
+}
+
+.requestNote {
+    display: block;
+    max-width: 190px;
+    overflow: hidden;
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.requestNote.empty {
+    color: var(--ink-ghost);
+}
+
+.requestDate {
+    font-size: 12px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+}
+
+.policyCell {
+    min-width: 135px;
+}
+
+.policyCellDate {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-muted);
+}
+
+.policyCellCountdown {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    color: var(--teal-bright);
+    font-variant-numeric: tabular-nums;
+}
+
+.policyCellCountdown.warning {
+    color: var(--warning-text);
+}
+
+.policyCellCountdown.expired {
+    color: var(--red-soft);
+}
+
+.policyCellCountdown.none {
+    color: var(--ink-faint);
+}
+
+.actionsCol {
+    width: 140px;
+}
+
+.rowActions {
+    display: flex;
+    gap: 6px;
+}
+
+.rowAction {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    border: 1px solid var(--line-2);
+    border-radius: 8px;
+    background: var(--surface-1);
+    color: var(--ink-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.rowAction:hover {
+    border-color: var(--accent-border-strong);
+    background: var(--accent-bg-2);
+    color: var(--ink);
+}
+
+.rowAction.warn:hover {
+    border-color: var(--warning-border-strong);
+    background: var(--warning-bg);
+}
+
+.rowAction.danger:hover {
+    border-color: var(--danger-border-strong);
+    background: var(--danger-bg-strong);
+}
+
+.adminEmpty,
+.adminLoading {
+    padding: 46px 20px;
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 14px;
+}
+
+.adminEmpty i {
+    margin-bottom: 10px;
+    font-size: 34px;
+    color: var(--ink-ghost);
+}
+
+.adminEmpty p {
+    margin: 0;
+}
+
+.adminLoading i {
+    margin-left: 8px;
+    color: var(--light-blue);
+}
+
+/* صفحه‌بندی */
+.adminPagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.adminPagination span {
+    font-size: 13px;
+    color: var(--ink-muted);
+}
+
+/* ------------------------------------------------------------
+   مودال‌ها
+   ------------------------------------------------------------ */
+body.modalOpen {
+    overflow: hidden;
+}
+
+.adminModal {
+    position: fixed;
+    inset: 0;
+    z-index: 1200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+
+.adminModalBackdrop {
+    position: absolute;
+    inset: 0;
+    background: var(--backdrop);
+    backdrop-filter: blur(5px);
+}
+
+.adminModalCard {
+    position: relative;
+    width: min(680px, 100%);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    border: 1px solid var(--line-2);
+    border-radius: 18px;
+    background: var(--modal-bg);
+    box-shadow: var(--modal-shadow);
+    color: var(--ink);
+}
+
+.adminModalHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 4px;
+}
+
+.adminModalHead h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.modalClose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line-2);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink-muted);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.modalClose:hover {
+    background: var(--danger-bg-strong);
+    color: var(--ink);
+}
+
+.adminModalSubtitle {
+    margin: 0 0 18px;
+    font-size: 13px;
+    color: var(--ink-muted);
+}
+
+.adminModalActions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.modalSubmit {
+    width: auto;
+    min-width: 150px;
+    padding: 11px 22px;
+    font-size: 14px;
+}
+
+/* دکمه‌های سریع اعتبار */
+.policyQuickActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.quickChip {
+    padding: 7px 14px;
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-pill);
+    background: var(--accent-bg-1);
+    color: var(--accent-pale);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.quickChip:hover {
+    background: var(--accent-bg-3);
+    border-color: var(--accent-border-strong);
+}
+
+.quickChip.danger {
+    border-color: var(--danger-border);
+    background: var(--danger-bg);
+    color: var(--danger-text);
+}
+
+.quickChip.danger:hover {
+    background: var(--danger-bg-strong);
+    border-color: var(--danger-border-strong);
+}
+
+#policyForm .form-control {
+    color-scheme: inherit;
+}
+
+/* ------------------------------------------------------------
+   واکنش‌گرا
+   ------------------------------------------------------------ */
+@media (max-width: 1100px) {
+    .adminStats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .adminStats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .adminHero {
+        align-items: flex-start;
+    }
+
+    .adminHeroActions {
+        width: 100%;
+    }
+
+    .adminHeroActions .adminGhostBtn {
+        flex: 1;
+    }
+
+    .adminPanelCard {
+        padding: 16px 12px;
+    }
+
+    .adminFilters {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .adminFilters .form-control {
+        width: 100%;
+    }
+
+    .adminModalCard {
+        padding: 18px 15px;
+    }
+
+    .adminPagination {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,13 @@
+.topHeader {
+    display: flex;
+    flex-direction: column; /* ستون می‌شه */
+    align-items: center;    /* وسط صفحه */
+}
+
+.leftHeader {
+    float: none;           /* لغو float */
+    width: 100%;           /* بخش متن هم full width */
+    text-align: center;    /* متن وسط */
+    padding: 0 10px;
+    margin-bottom: 10px;
+}
