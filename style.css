@@ -280,8 +280,7 @@ a{
 /* فونت اصلی سایت */
 @font-face {
     font-family: Estedad;
-    src: url("fonts/estedad.woff2") format("woff2"),
-         url("fonts/estedad.ttf") format("truetype");
+    src: url("fonts/estedad.woff2") format("woff2");
     font-display: swap;
 }
 
